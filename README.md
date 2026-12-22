@@ -37,6 +37,16 @@ Cada bloque reúne un resumen, lecciones breves, dos prácticas, casos con pista
 - **09–11 · Identidad y conectividad**. Separar licencias, permisos, configuración local y rutas entre sedes.
 - **12–15 · Operación diaria**. Recuperar archivos, revisar servidores Linux, priorizar avisos y decidir cuándo escalar.
 
+## Repaso para entrevista de sistemas
+
+| Situación | Lecciones para preparar la respuesta |
+| --- | --- |
+| El equipo no conecta o resuelve una IP antigua | [Diagnóstico por capas](temas/03/07.md) · [DNS y caché](temas/07/03.md) · [Renovación DHCP](temas/07/05.md) |
+| Me piden identificar un servicio en una conexión | [Puertos, protocolos y sentido del tráfico](temas/03/06.md) |
+| Una cuenta nueva no tiene acceso a una carpeta | [Ámbitos de grupo](temas/06/06.md) · [Orden de los permisos NTFS](temas/08/03.md) · [Permisos en Linux](temas/13/02.md) |
+| Una directiva no llega al puesto | [gpresult, gpupdate y reinicios](temas/08/07.md) |
+| Windows falla después de un cambio | [DISM, SFC, modo seguro y WinRE](temas/04/06.md) |
+
 ## Material de consulta
 
 [Repaso de fundamentos](repaso.md) · [SOC Analyst Playbook](https://github.com/anths3c/soc-analyst-playbook/tree/main/01-networking) · [Anthwatch SOC Lab](https://github.com/anths3c/anthwatch-soc-lab)
