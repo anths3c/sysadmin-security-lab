@@ -1,5 +1,7 @@
 # 10 · PowerShell para administración
 
+[Desarrollo del bloque en 6 lecciones](temas/10/README.md) · [Índice general](README.md)
+
 [Índice](README.md) · [Tema anterior](09-nube.md)
 
 Se necesita localizar los cinco procesos que más memoria física usan en un puesto.

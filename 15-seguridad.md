@@ -1,5 +1,7 @@
 # 15 · Seguridad aplicada a sistemas
 
+[Desarrollo del bloque en 7 lecciones](temas/15/README.md) · [Índice general](README.md)
+
 [Índice](README.md) · [Tema anterior](14-soporte.md)
 
 Una persona comunica que ha recibido una solicitud de autenticación que no reconoce.

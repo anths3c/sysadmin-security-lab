@@ -1,5 +1,7 @@
 # 02 · Hardware, almacenamiento y arranque
 
+[Desarrollo del bloque en 7 lecciones](temas/02/README.md) · [Índice general](README.md)
+
 [Índice](README.md) · [Tema anterior](01-fundamentos.md)
 
 El equipo enciende, pero Windows no aparece. Importa distinguir qué fue lo último que se vio en pantalla.

@@ -1,5 +1,7 @@
 # 07 · DNS y DHCP
 
+[Desarrollo del bloque en 7 lecciones](temas/07/README.md) · [Índice general](README.md)
+
 [Índice](README.md) · [Tema anterior](06-directorio.md)
 
 Un ordenador recién conectado no abre la aplicación de reservas. Antes de revisar la aplicación conviene comprobar la configuración de red.

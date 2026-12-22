@@ -1,5 +1,7 @@
 # 04 · Windows de escritorio
 
+[Desarrollo del bloque en 7 lecciones](temas/04/README.md) · [Índice general](README.md)
+
 [Índice](README.md) · [Tema anterior](03-redes.md)
 
 Un empleado señala que el ordenador lleva diez minutos lento. La palabra «lento» todavía no identifica qué operación tarda.

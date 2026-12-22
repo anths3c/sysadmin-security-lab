@@ -1,5 +1,7 @@
 # 08 · Permisos, recursos compartidos y GPO
 
+[Desarrollo del bloque en 7 lecciones](temas/08/README.md) · [Índice general](README.md)
+
 [Índice](README.md) · [Tema anterior](07-dns-dhcp.md)
 
 Una carpeta se abre desde el explorador, pero al guardar aparece «Acceso denegado».

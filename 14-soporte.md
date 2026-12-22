@@ -1,5 +1,7 @@
 # 14 · Soporte y gestión de incidencias
 
+[Desarrollo del bloque en 7 lecciones](temas/14/README.md) · [Índice general](README.md)
+
 [Índice](README.md) · [Tema anterior](13-linux.md)
 
 Una oficina dice que «todo está caído». Antes de intervenir hay que convertir esa frase en un síntoma reproducible.

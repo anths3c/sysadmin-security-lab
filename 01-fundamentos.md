@@ -1,5 +1,7 @@
 # 01 · Fundamentos de sistemas
 
+[Desarrollo del bloque en 7 lecciones](temas/01/README.md) · [Índice general](README.md)
+
 [Índice](README.md) · [Práctica de Windows](practicas/01-windows.md)
 
 Una empleada abre un contrato guardado en una carpeta compartida. Puede leerlo, pero al pulsar **Imprimir** no sale papel. ¿Qué partes del sistema han funcionado ya? ¿Cuáles quedan por comprobar?

@@ -1,5 +1,7 @@
 # 11 · Redes empresariales
 
+[Desarrollo del bloque en 7 lecciones](temas/11/README.md) · [Índice general](README.md)
+
 [Índice](README.md) · [Tema anterior](10-powershell.md)
 
 Un portátil conectado al wifi de invitados puede navegar, pero no llega al servidor de archivos.

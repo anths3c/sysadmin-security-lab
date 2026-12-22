@@ -1,5 +1,7 @@
 # 06 · Active Directory
 
+[Desarrollo del bloque en 14 lecciones](temas/06/README.md) · [Índice general](README.md)
+
 [Índice](README.md) · [Tema anterior](05-servidor.md)
 
 Dos personas del mismo departamento necesitan acceder a contratos con permisos distintos.

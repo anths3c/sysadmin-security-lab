@@ -1,5 +1,7 @@
 # 09 · Microsoft Entra ID y Microsoft 365
 
+[Desarrollo del bloque en 7 lecciones](temas/09/README.md) · [Índice general](README.md)
+
 [Índice](README.md) · [Tema anterior](08-permisos.md)
 
 Una nueva empleada puede entrar en el portal de la empresa pero no encuentra su correo.

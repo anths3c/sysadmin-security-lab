@@ -1,5 +1,7 @@
 # 03 · Fundamentos de redes
 
+[Desarrollo del bloque en 9 lecciones](temas/03/README.md) · [Índice general](README.md)
+
 [Índice](README.md) · [Tema anterior](02-hardware.md)
 
 Un puesto necesita enviar un contrato a una impresora. ¿Puede llegar directamente o necesita un router?

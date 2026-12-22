@@ -1,32 +1,42 @@
 # Administración de sistemas desde cero
 
-Apuntes de [Anthony Zamora · anths3c](https://github.com/anths3c) sobre el trabajo diario de un técnico de sistemas. El hilo conductor es AnthCorp, una oficina ficticia con puestos Windows, una carpeta de contratos y una impresora compartida.
+Apuntes de [Anthony Zamora · anths3c](https://github.com/anths3c) sobre sistemas y soporte con prácticas de seguridad. AnthCorp es una oficina ficticia. Los ejercicios y las incidencias son simulaciones, sin datos de clientes.
 
-**Primera sesión** · [Entender el sistema](01-fundamentos.md) → [Observar un equipo Windows](practicas/01-windows.md) → [Resolver una incidencia de impresión](casos/01-impresion.md) → [Repasar sin mirar los apuntes](repaso.md).
+**[Empezar aquí · 01.01 · Anatomía de un puesto](temas/01/01.md)**
 
-## Temario
+Para la primera sesión bastan diez minutos y un equipo Windows. Leer la lección, probar el selector de impresora sin enviar nada y contestar la pregunta antes de desplegar la explicación. El resto del bloque puede esperar a la sesión siguiente.
 
-| Bloque | Pregunta de partida |
-| --- | --- |
-| [01 · Fundamentos](01-fundamentos.md) | ¿Qué ocurre desde que abro un contrato hasta que lo imprimo? |
-| [02 · Hardware y almacenamiento](02-hardware.md) | ¿En qué momento se detiene el arranque? |
-| [03 · Redes](03-redes.md) | ¿Cómo llega una petición a otro equipo? |
-| [04 · Windows](04-windows.md) | ¿Por qué va lento un puesto? |
-| [05 · Windows Server](05-servidor.md) | ¿Qué depende de un servidor? |
-| [06 · Active Directory](06-directorio.md) | ¿Cómo se organiza una oficina por departamentos? |
-| [07 · DNS y DHCP](07-dns-dhcp.md) | ¿Por qué funciona una dirección IP y falla un nombre? |
-| [08 · Permisos y GPO](08-permisos.md) | ¿Por qué puedo leer un archivo y no modificarlo? |
-| [09 · Entra ID y Microsoft 365](09-nube.md) | ¿Qué necesita una incorporación para trabajar? |
-| [10 · PowerShell](10-powershell.md) | ¿Cómo filtro datos de varios procesos? |
-| [11 · Redes empresariales](11-infraestructura.md) | ¿Qué separa dos departamentos? |
-| [12 · Virtualización y copias](12-copias.md) | ¿Cómo compruebo que puedo recuperar un archivo? |
-| [13 · Linux](13-linux.md) | ¿Cómo compruebo el estado de un servicio? |
-| [14 · Soporte](14-soporte.md) | ¿Qué registro al atender una incidencia? |
-| [15 · Seguridad aplicada](15-seguridad.md) | ¿Cuándo conviene escalar un aviso? |
+[Progreso](progreso.md) · [Laboratorio](laboratorio.md) · [30 prácticas](practicas/README.md) · [50 incidencias](casos/README.md) · [Plantilla](plantilla.md) · [Evaluación final](evaluacion.md)
 
-Los ejercicios son propuestas de laboratorio. Los casos con resultados simulados están identificados como tales. Para documentar pruebas reales, uso la [plantilla de intervención](plantilla.md) y sustituyo nombres, identificadores y datos de red por valores ficticios antes de publicar.
+## 15 bloques y 110 lecciones
 
-## Proyectos relacionados
+Cada bloque reúne un resumen, lecciones breves, dos prácticas, casos con pistas y una pregunta de entrevista. Para estudiar por orden, seguir el enlace al pie de cada lección. Para consultar una avería concreta, abrir el índice de incidencias.
 
-- [SOC Analyst Playbook](https://github.com/anths3c/soc-analyst-playbook/tree/main/01-networking) amplía los fundamentos de redes.
-- [Anthwatch SOC Lab](https://github.com/anths3c/anthwatch-soc-lab) aplica el análisis de registros a un entorno Linux con Wazuh.
+| Bloque | Lecciones | Prácticas | Casos |
+| --- | ---: | --- | --- |
+| [01 · Fundamentos de sistemas](temas/01/README.md) | 7 | [01–02](practicas/README.md#p01) | [01–03](casos/README.md#c01) |
+| [02 · Hardware y almacenamiento](temas/02/README.md) | 7 | [03–04](practicas/README.md#p02) | [04–06](casos/README.md#c02) |
+| [03 · Redes desde cero](temas/03/README.md) | 9 | [05–06](practicas/README.md#p03) | [07–10](casos/README.md#c03) |
+| [04 · Administración de Windows](temas/04/README.md) | 7 | [07–08](practicas/README.md#p04) | [11–14](casos/README.md#c04) |
+| [05 · Windows Server](temas/05/README.md) | 6 | [09–10](practicas/README.md#p05) | [15–17](casos/README.md#c05) |
+| [06 · Active Directory](temas/06/README.md) | 14 | [11–12](practicas/README.md#p06) | [18–22](casos/README.md#c06) |
+| [07 · DNS y DHCP](temas/07/README.md) | 7 | [13–14](practicas/README.md#p07) | [23–26](casos/README.md#c07) |
+| [08 · Permisos, SMB y GPO](temas/08/README.md) | 7 | [15–16](practicas/README.md#p08) | [27–29](casos/README.md#c08) |
+| [09 · Entra ID y Microsoft 365](temas/09/README.md) | 7 | [17–18](practicas/README.md#p09) | [30–33](casos/README.md#c09) |
+| [10 · PowerShell](temas/10/README.md) | 6 | [19–20](practicas/README.md#p10) | [34–35](casos/README.md#c10) |
+| [11 · Redes empresariales](temas/11/README.md) | 7 | [21–22](practicas/README.md#p11) | [36–39](casos/README.md#c11) |
+| [12 · Virtualización y copias](temas/12/README.md) | 6 | [23–24](practicas/README.md#p12) | [40–42](casos/README.md#c12) |
+| [13 · Ubuntu Server](temas/13/README.md) | 6 | [25–26](practicas/README.md#p13) | [43–45](casos/README.md#c13) |
+| [14 · Soporte técnico](temas/14/README.md) | 7 | [27–28](practicas/README.md#p14) | [46–47](casos/README.md#c14) |
+| [15 · Seguridad aplicada](temas/15/README.md) | 7 | [29–30](practicas/README.md#p15) | [48–50](casos/README.md#c15) |
+
+## Ruta por etapas
+
+- **01–04 · Puesto de trabajo**. Reconocer componentes, seguir una petición por la red y recoger evidencias en Windows.
+- **05–08 · Servicios internos**. Montar un dominio de pruebas, localizar sus servicios y comprobar qué puede hacer cada cuenta.
+- **09–11 · Identidad y conectividad**. Separar licencias, permisos, configuración local y rutas entre sedes.
+- **12–15 · Operación diaria**. Recuperar archivos, revisar servidores Linux, priorizar avisos y decidir cuándo escalar.
+
+## Material de consulta
+
+[Repaso de fundamentos](repaso.md) · [SOC Analyst Playbook](https://github.com/anths3c/soc-analyst-playbook/tree/main/01-networking) · [Anthwatch SOC Lab](https://github.com/anths3c/anthwatch-soc-lab)

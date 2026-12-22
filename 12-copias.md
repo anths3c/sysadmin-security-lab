@@ -1,5 +1,7 @@
 # 12 · Virtualización y recuperación
 
+[Desarrollo del bloque en 6 lecciones](temas/12/README.md) · [Índice general](README.md)
+
 [Índice](README.md) · [Tema anterior](11-infraestructura.md)
 
 Un usuario ha sobrescrito un archivo. La versión actual sigue accesible, pero necesita la de ayer.

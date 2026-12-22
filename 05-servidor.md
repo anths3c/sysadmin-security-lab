@@ -1,5 +1,7 @@
 # 05 · Windows Server
 
+[Desarrollo del bloque en 6 lecciones](temas/05/README.md) · [Índice general](README.md)
+
 [Índice](README.md) · [Tema anterior](04-windows.md)
 
 Una oficina comparte una carpeta y una impresora. Una intervención sobre la máquina que las aloja puede afectar a ambos servicios.

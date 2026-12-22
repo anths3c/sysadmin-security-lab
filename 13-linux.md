@@ -1,5 +1,7 @@
 # 13 · Administración básica de Linux
 
+[Desarrollo del bloque en 6 lecciones](temas/13/README.md) · [Índice general](README.md)
+
 [Índice](README.md) · [Tema anterior](12-copias.md)
 
 Una aplicación de Ubuntu Server deja de responder. El primer paso es comprobar si el sistema está operativo y qué servicio presta la aplicación.
