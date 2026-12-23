@@ -2,6 +2,8 @@
 
 # 11 · Redes empresariales
 
+Aplicación práctica: [fase Redes empresariales y monitorización de Terreta](https://github.com/anths3c/terreta/tree/main/fases/08-redes-empresariales). Registrar resultados allí cuando corresponda.
+
 ¿Qué comprobarías si la VPN conecta y solo falla una subred?
 
 ## Lecciones

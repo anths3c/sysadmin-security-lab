@@ -12,7 +12,7 @@ Windows Server es un sistema operativo orientado a proporcionar servicios centra
 
 El Administrador del servidor permite consultar roles y estado. En un inventario conviene separar el nombre del equipo, su función, la dirección de red, las dependencias, los usuarios afectados y la forma de comprobar que funciona.
 
-En AnthCorp, DC01 ofrece directorio y DNS. FS01 aloja contratos. Un fallo de DNS puede impedir localizar FS01 aunque el servidor siga encendido. Una prueba realizada desde un puesto aporta información distinta a mirar la consola del servidor.
+En Terreta, DC01 ofrece directorio y DNS. FS01 aloja contratos. Un fallo de DNS puede impedir localizar FS01 aunque el servidor siga encendido. Una prueba realizada desde un puesto aporta información distinta a mirar la consola del servidor.
 
 ## Ejercicio
 

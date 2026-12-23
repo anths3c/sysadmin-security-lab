@@ -2,6 +2,8 @@
 
 # 13 · Ubuntu Server
 
+Aplicación práctica: [fase Ubuntu Server de Terreta](https://github.com/anths3c/terreta/tree/main/fases/09-linux). Registrar resultados allí cuando corresponda.
+
 ¿Qué mirarías si un servidor tiene espacio y no puede crear archivos?
 
 ## Lecciones

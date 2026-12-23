@@ -2,6 +2,8 @@
 
 # 08 · Permisos, SMB y GPO
 
+Aplicación práctica: [fase Archivos, permisos y GPO de Terreta](https://github.com/anths3c/terreta/tree/main/fases/05-archivos-gpo). Registrar resultados allí cuando corresponda.
+
 ¿Qué investigarías si una persona puede abrir un contrato y no guardarlo?
 
 ## Lecciones

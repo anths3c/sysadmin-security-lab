@@ -2,6 +2,8 @@
 
 # 04 · Administración de Windows
 
+Aplicación práctica: [fase Puestos de trabajo de Terreta](https://github.com/anths3c/terreta/tree/main/fases/01-puestos). Registrar resultados allí cuando corresponda.
+
 ¿Qué datos recogerías antes de reinstalar una aplicación lenta?
 
 ## Lecciones

@@ -2,6 +2,8 @@
 
 [Índice](../README.md) · [Preparación del laboratorio](../laboratorio.md) · [Plantilla](../plantilla.md)
 
+**Proyecto Terreta:** [mapa de las prácticas y fases](https://github.com/anths3c/terreta/blob/main/practicas.md). Todas las evidencias se dirigen al repositorio de Terreta mediante la [plantilla](https://github.com/anths3c/terreta/blob/main/plantillas/evidencia.md).
+
 Las prácticas están propuestas para realizarse por orden dentro de cada itinerario. Las de papel se pueden hacer sin suscripciones ni servidores. P01 desarrolla la guía inicial. P27 utiliza el caso C01.
 
 <a id="p01"></a>
@@ -43,7 +45,7 @@ Las prácticas están propuestas para realizarse por orden dentro de cada itiner
 
 ## 06 · Active Directory
 
-- [P11 · Primer dominio de AnthCorp](p11.md) · VM de laboratorio
+- [P11 · Primer dominio de Terreta](p11.md) · VM de laboratorio
 - [P12 · Usuarios, OU y grupos](p12.md) · VM de laboratorio
 
 <a id="p07"></a>

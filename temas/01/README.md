@@ -2,6 +2,8 @@
 
 # 01 · Fundamentos de sistemas
 
+Aplicación práctica: [fase Puestos de trabajo de Terreta](https://github.com/anths3c/terreta/tree/main/fases/01-puestos). Registrar resultados allí cuando corresponda.
+
 Una compañera dice que su ordenador no imprime. ¿Cómo pasarías de esa frase a una primera prueba?
 
 ## Lecciones

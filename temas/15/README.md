@@ -2,6 +2,8 @@
 
 # 15 · Seguridad aplicada
 
+Aplicación práctica: [fase Seguridad y SOC de Terreta](https://github.com/anths3c/terreta/tree/main/fases/10-seguridad). Registrar resultados allí cuando corresponda.
+
 ¿Qué incluirías al escalar una alerta por acceso que la persona desconoce?
 
 ## Lecciones

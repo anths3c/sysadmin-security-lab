@@ -16,7 +16,7 @@ La autenticación comprueba una identidad. La autorización decide qué acciones
 
 ## Ejercicio
 
-Diseñar en papel el dominio ficticio `ad.anthcorp.example`, dos OU para usuarios y equipos, y dos grupos de lectura y edición. Asignar a recepción acceso de lectura y a administración capacidad de modificación.
+Diseñar en papel el dominio ficticio `ad.terreta.test`, dos OU para usuarios y equipos, y dos grupos de lectura y edición. Asignar a recepción acceso de lectura y a administración capacidad de modificación.
 
 ## Pregunta de repaso
 

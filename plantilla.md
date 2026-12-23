@@ -2,6 +2,8 @@
 
 [Índice](README.md) · [Ejemplo de caso](casos/01-impresion.md)
 
+Para Terreta, utilizar también la [plantilla de evidencia](https://github.com/anths3c/terreta/blob/main/plantillas/evidencia.md) o la [plantilla de incidencia](https://github.com/anths3c/terreta/blob/main/plantillas/incidencia.md) según corresponda. Guardar registros en el proyecto, no duplicar teoría.
+
 Identificar el ejercicio como simulación o práctica realizada. Para un registro público, usar datos ficticios y excluir credenciales, nombres reales, identificadores y documentos de trabajo.
 
 | Campo | Anotación |

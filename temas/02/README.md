@@ -2,6 +2,8 @@
 
 # 02 · Hardware y almacenamiento
 
+Aplicación práctica: [fase Puestos de trabajo de Terreta](https://github.com/anths3c/terreta/tree/main/fases/01-puestos). Registrar resultados allí cuando corresponda.
+
 Un puesto muestra el logotipo del fabricante y después deja de arrancar. ¿Qué preservarías?
 
 ## Lecciones

@@ -2,6 +2,8 @@
 
 # 14 · Soporte técnico
 
+Aplicación práctica: [fase Operación y soporte de Terreta](https://github.com/anths3c/terreta/tree/main/fases/07-operaciones). Registrar resultados allí cuando corresponda.
+
 ¿Cómo priorizarías un cobro sin confirmar frente a una incidencia de impresión?
 
 ## Lecciones

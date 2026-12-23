@@ -2,6 +2,8 @@
 
 # 06 · Active Directory
 
+Aplicación práctica: [fase Active Directory, DNS y DHCP de Terreta](https://github.com/anths3c/terreta/tree/main/fases/04-active-directory). Registrar resultados allí cuando corresponda.
+
 ¿Cómo darías acceso a contratos a cinco personas sin asignar cinco permisos individuales?
 
 ## Lecciones
@@ -23,7 +25,7 @@
 
 ## Prácticas
 
-- [P11 · Primer dominio de AnthCorp](../../practicas/p11.md) · VM de laboratorio
+- [P11 · Primer dominio de Terreta](../../practicas/p11.md) · VM de laboratorio
 - [P12 · Usuarios, OU y grupos](../../practicas/p12.md) · VM de laboratorio
 
 ## Incidencias simuladas

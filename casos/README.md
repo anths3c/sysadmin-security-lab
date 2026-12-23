@@ -1,8 +1,8 @@
-# Incidencias de AnthCorp
+# Incidencias de Terreta
 
 [Índice](../README.md) · [Registro de intervención](../plantilla.md)
 
-Cada aviso es ficticio. Leer primero el síntoma, proponer una prueba y desplegar después la pista. La solución incluye una condición de cierre o seguimiento. C01 tiene también una [versión guiada](01-impresion.md).
+Cada aviso es ficticio. Documentar la resolución o simulación en [incidencias de Terreta](https://github.com/anths3c/terreta/tree/main/incidencias), sin afirmar ejecución si fue un caso de papel. Leer primero el síntoma, proponer una prueba y desplegar después la pista. La solución incluye una condición de cierre o seguimiento. C01 tiene también una [versión guiada](01-impresion.md).
 
 <a id="c01"></a>
 

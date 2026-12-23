@@ -2,6 +2,8 @@
 
 # 07 · DNS y DHCP
 
+Aplicación práctica: [fase Active Directory, DNS y DHCP de Terreta](https://github.com/anths3c/terreta/tree/main/fases/04-active-directory). Registrar resultados allí cuando corresponda.
+
 ¿Por qué un puesto puede navegar por Internet y no encontrar su dominio?
 
 ## Lecciones

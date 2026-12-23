@@ -2,6 +2,8 @@
 
 # 09 · Entra ID y Microsoft 365
 
+Aplicación práctica: [fase Identidad cloud y Microsoft 365 de Terreta](https://github.com/anths3c/terreta/tree/main/fases/06-entra). Registrar resultados allí cuando corresponda.
+
 ¿Qué revisarías si una incorporación entra al portal pero no encuentra su correo?
 
 ## Lecciones

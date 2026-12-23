@@ -2,6 +2,8 @@
 
 # 12 · Virtualización y copias
 
+Aplicación práctica: [fase Operación y soporte de Terreta](https://github.com/anths3c/terreta/tree/main/fases/07-operaciones). Registrar resultados allí cuando corresponda.
+
 ¿Cómo demostrarías que las copias cumplen las necesidades de una oficina?
 
 ## Lecciones

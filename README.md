@@ -1,6 +1,6 @@
 # Administración de sistemas desde cero
 
-Apuntes de [Anthony Zamora · anths3c](https://github.com/anths3c) sobre sistemas y soporte con prácticas de seguridad. AnthCorp es una oficina ficticia. Los ejercicios y las incidencias son simulaciones, sin datos de clientes.
+Apuntes de [Anthony Zamora · anths3c](https://github.com/anths3c) sobre sistemas y soporte con prácticas de seguridad. Terreta es un supermercado ficticio valenciano, sin relación con marcas reales. El [repositorio Terreta](https://github.com/anths3c/terreta) documenta la infraestructura. Las prácticas se realizarán allí; las incidencias y ejercicios de papel son escenarios ficticios, sin datos de clientes.
 
 **[Empezar aquí · 01.01 · Anatomía de un puesto](temas/01/01.md)**
 
@@ -29,6 +29,10 @@ Cada bloque reúne un resumen, lecciones breves, al menos dos prácticas, casos 
 | [13 · Ubuntu Server](temas/13/README.md) | 6 | [25–26](practicas/README.md#p13) | [43–45](casos/README.md#c13) |
 | [14 · Soporte técnico](temas/14/README.md) | 7 | [27–28](practicas/README.md#p14) | [46–47](casos/README.md#c14) |
 | [15 · Seguridad aplicada](temas/15/README.md) | 7 | [29–30](practicas/README.md#p15) | [48–50](casos/README.md#c15) |
+
+## Proyecto práctico · Terreta
+
+Cada práctica P01–P34 está enlazada a una fase de [Terreta](https://github.com/anths3c/terreta); la teoría se mantiene en este repositorio y las evidencias reales o simuladas se registran en el proyecto. Consultar el [mapa de prácticas](https://github.com/anths3c/terreta/blob/main/practicas.md) y el [diseño del laboratorio](https://github.com/anths3c/terreta/blob/main/docs/arquitectura.md). Las comprobaciones breves de cada lección sirven para preparar las prácticas, no para declarar un despliegue realizado.
 
 ## Ruta por etapas
 

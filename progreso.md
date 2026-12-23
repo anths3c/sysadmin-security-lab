@@ -8,6 +8,8 @@ Una sesión puede ser una sola lección. Para llevar un registro personal, guard
 | --- | --- | --- | --- | --- |
 | Inicio | — | — | — | 01.01 |
 
+El [progreso de Terreta](https://github.com/anths3c/terreta/blob/main/progreso.md) contiene el estado de cada práctica y enlaza su procedimiento; las evidencias se registran en las fases correspondientes.
+
 ## Primeras sesiones
 
 1. [Anatomía de un puesto](temas/01/01.md). Identificar cuatro componentes en una tarea.

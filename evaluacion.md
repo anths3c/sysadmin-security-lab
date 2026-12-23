@@ -2,7 +2,9 @@
 
 [Inicio](README.md) · [Plantilla](plantilla.md)
 
-Simulación de 45 minutos con apuntes cerrados. Una sede abre con seis empleados, dos impresoras y un único TPV. Recepción debe consultar contratos y administración debe poder modificarlos. Los invitados necesitan únicamente Internet.
+Simulación de 45 minutos con apuntes cerrados. Una nueva sede ficticia de Terreta abre con seis empleados, dos impresoras y un único TPV. Recepción debe consultar contratos y administración debe poder modificarlos. Los invitados necesitan únicamente Internet.
+
+Guardar el resultado de esta evaluación como simulación en el [proyecto Terreta](https://github.com/anths3c/terreta).
 
 ## Entregables
 

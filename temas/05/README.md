@@ -2,6 +2,8 @@
 
 # 05 · Windows Server
 
+Aplicación práctica: [fase Windows Server de Terreta](https://github.com/anths3c/terreta/tree/main/fases/03-windows-server). Registrar resultados allí cuando corresponda.
+
 ¿Cómo organizarías una ventana de mantenimiento para un servidor de archivos?
 
 ## Lecciones

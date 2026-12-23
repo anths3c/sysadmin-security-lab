@@ -2,6 +2,8 @@
 
 # 03 · Redes desde cero
 
+Aplicación práctica: [fase Redes y conectividad de Terreta](https://github.com/anths3c/terreta/tree/main/fases/02-redes). Registrar resultados allí cuando corresponda.
+
 Un compañero asegura que la red funciona porque ve el icono de conexión. ¿Qué pruebas propondrías?
 
 ## Lecciones

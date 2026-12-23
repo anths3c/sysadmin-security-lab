@@ -2,6 +2,8 @@
 
 # 10 · PowerShell
 
+Aplicación práctica: [fase Operación y soporte de Terreta](https://github.com/anths3c/terreta/tree/main/fases/07-operaciones). Registrar resultados allí cuando corresponda.
+
 ¿Cómo elaborarías un listado reproducible de los cinco procesos que más memoria consumen?
 
 ## Lecciones
