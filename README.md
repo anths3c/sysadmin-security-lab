@@ -6,11 +6,11 @@ Apuntes de [Anthony Zamora · anths3c](https://github.com/anths3c) sobre sistema
 
 Para la primera sesión bastan diez minutos y un equipo Windows. Leer la lección, probar el selector de impresora sin enviar nada y contestar la pregunta antes de desplegar la explicación. El resto del bloque puede esperar a la sesión siguiente.
 
-[Progreso](progreso.md) · [Laboratorio](laboratorio.md) · [30 prácticas](practicas/README.md) · [50 incidencias](casos/README.md) · [Plantilla](plantilla.md) · [Evaluación final](evaluacion.md)
+[Progreso](progreso.md) · [Laboratorio](laboratorio.md) · [34 prácticas](practicas/README.md) · [54 incidencias](casos/README.md) · [Plantilla](plantilla.md) · [Evaluación final](evaluacion.md)
 
-## 15 bloques y 110 lecciones
+## 15 bloques y 114 lecciones
 
-Cada bloque reúne un resumen, lecciones breves, dos prácticas, casos con pistas y una pregunta de entrevista. Para estudiar por orden, seguir el enlace al pie de cada lección. Para consultar una avería concreta, abrir el índice de incidencias.
+Cada bloque reúne un resumen, lecciones breves, al menos dos prácticas, casos con pistas y una pregunta de entrevista. Para estudiar por orden, seguir el enlace al pie de cada lección. Para consultar una avería concreta, abrir el índice de incidencias.
 
 | Bloque | Lecciones | Prácticas | Casos |
 | --- | ---: | --- | --- |
@@ -24,7 +24,7 @@ Cada bloque reúne un resumen, lecciones breves, dos prácticas, casos con pista
 | [08 · Permisos, SMB y GPO](temas/08/README.md) | 7 | [15–16](practicas/README.md#p08) | [27–29](casos/README.md#c08) |
 | [09 · Entra ID y Microsoft 365](temas/09/README.md) | 7 | [17–18](practicas/README.md#p09) | [30–33](casos/README.md#c09) |
 | [10 · PowerShell](temas/10/README.md) | 6 | [19–20](practicas/README.md#p10) | [34–35](casos/README.md#c10) |
-| [11 · Redes empresariales](temas/11/README.md) | 7 | [21–22](practicas/README.md#p11) | [36–39](casos/README.md#c11) |
+| [11 · Redes empresariales](temas/11/README.md) | 11 | [21–22, 31–34](practicas/README.md#p11) | [36–39, 51–54](casos/README.md#c11) |
 | [12 · Virtualización y copias](temas/12/README.md) | 6 | [23–24](practicas/README.md#p12) | [40–42](casos/README.md#c12) |
 | [13 · Ubuntu Server](temas/13/README.md) | 6 | [25–26](practicas/README.md#p13) | [43–45](casos/README.md#c13) |
 | [14 · Soporte técnico](temas/14/README.md) | 7 | [27–28](practicas/README.md#p14) | [46–47](casos/README.md#c14) |
@@ -46,6 +46,18 @@ Cada bloque reúne un resumen, lecciones breves, dos prácticas, casos con pista
 | Una cuenta nueva no tiene acceso a una carpeta | [Ámbitos de grupo](temas/06/06.md) · [Orden de los permisos NTFS](temas/08/03.md) · [Permisos en Linux](temas/13/02.md) |
 | Una directiva no llega al puesto | [gpresult, gpupdate y reinicios](temas/08/07.md) |
 | Windows falla después de un cambio | [DISM, SFC, modo seguro y WinRE](temas/04/06.md) |
+
+## Ruta rápida de sistemas y redes
+
+| Competencia | Lecciones y comprobaciones |
+| --- | --- |
+| Direccionamiento y protocolos | [03](temas/03/README.md), [07](temas/07/README.md) |
+| Administración, configuración y gestión de redes | [11.01](temas/11/01.md), [11.08](temas/11/08.md), [11.11](temas/11/11.md) |
+| Routing | [11.09](temas/11/09.md), [P31](practicas/p31.md) |
+| Cableado | [11.07](temas/11/07.md), [P34](practicas/p34.md) |
+| VPN | [11.10](temas/11/10.md), [P32](practicas/p32.md) |
+| Monitorización | [11.11](temas/11/11.md), [P33](practicas/p33.md) |
+| Windows Server, AD, Entra ID y seguridad | [05–09](temas/05/README.md), [15](temas/15/README.md) |
 
 ## Material de consulta
 

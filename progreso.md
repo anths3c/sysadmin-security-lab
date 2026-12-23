@@ -30,7 +30,7 @@ Una sesión puede ser una sola lección. Para llevar un registro personal, guard
 - [ ] **[08 · Permisos, SMB y GPO](temas/08/README.md)** · 01 · 02 · 03 · 04 · 05 · 06 · 07 · P15 y P16 · C27 a C29
 - [ ] **[09 · Entra ID y Microsoft 365](temas/09/README.md)** · 01 · 02 · 03 · 04 · 05 · 06 · 07 · P17 y P18 · C30 a C33
 - [ ] **[10 · PowerShell](temas/10/README.md)** · 01 · 02 · 03 · 04 · 05 · 06 · P19 y P20 · C34 a C35
-- [ ] **[11 · Redes empresariales](temas/11/README.md)** · 01 · 02 · 03 · 04 · 05 · 06 · 07 · P21 y P22 · C36 a C39
+- [ ] **[11 · Redes empresariales](temas/11/README.md)** · 01 · 02 · 03 · 04 · 05 · 06 · 07 · 08 · 09 · 10 · 11 · P21, P22 y P31 a P34 · C36 a C39 y C51 a C54
 - [ ] **[12 · Virtualización y copias](temas/12/README.md)** · 01 · 02 · 03 · 04 · 05 · 06 · P23 y P24 · C40 a C42
 - [ ] **[13 · Ubuntu Server](temas/13/README.md)** · 01 · 02 · 03 · 04 · 05 · 06 · P25 y P26 · C43 a C45
 - [ ] **[14 · Soporte técnico](temas/14/README.md)** · 01 · 02 · 03 · 04 · 05 · 06 · 07 · P27 y P28 · C46 a C47

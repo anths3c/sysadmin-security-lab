@@ -1,6 +1,6 @@
 # 11 · Redes empresariales
 
-[Desarrollo del bloque en 7 lecciones](temas/11/README.md) · [Índice general](README.md)
+[Desarrollo del bloque en 11 lecciones](temas/11/README.md) · [Índice general](README.md)
 
 [Índice](README.md) · [Tema anterior](10-powershell.md)
 
@@ -13,6 +13,8 @@ Una VLAN separa redes locales lógicas sobre una infraestructura física compart
 Para comunicar dos VLAN se necesita encaminamiento. Una ruta indica por dónde enviar el tráfico. Las reglas de un firewall determinan qué comunicaciones se permiten. Una VLAN por sí sola no define toda la política de acceso.
 
 Una VPN crea un túnel entre equipos o redes. Aunque la conexión esté establecida, siguen importando las rutas, la resolución de nombres, las reglas de acceso y los permisos de la cuenta.
+
+La operación diaria incluye revisar puertos y VLAN, comprobar rutas, verificar túneles, documentar cableado y monitorizar disponibilidad, pérdida y errores. Las lecciones [11.07–11.11](temas/11/README.md) desarrollan estas tareas con prácticas de simulación y diagnóstico.
 
 ## Ejercicio
 

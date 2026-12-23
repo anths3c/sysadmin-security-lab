@@ -13,11 +13,19 @@
 - [11.05 · VPN entre sedes y remota](05.md)
 - [11.06 · Wi-Fi empresarial](06.md)
 - [11.07 · Cableado, rack e inventario](07.md)
+- [11.08 · Operación de switches y administración de VLAN](08.md)
+- [11.09 · Routing, tablas y diagnóstico entre sedes](09.md)
+- [11.10 · VPN: tecnologías y resolución de incidencias](10.md)
+- [11.11 · Monitorización de redes y gestión operativa](11.md)
 
 ## Prácticas
 
 - [P21 · Diseño de dos sedes](../../practicas/p21.md) · Papel
 - [P22 · Seguimiento de un puesto](../../practicas/p22.md) · Papel
+- [P31 · VLAN, troncal y routing](../../practicas/p31.md) · Packet Tracer
+- [P32 · Diagnóstico de VPN](../../practicas/p32.md) · Papel / VM opcional
+- [P33 · Monitorización de disponibilidad](../../practicas/p33.md) · Windows o Ubuntu
+- [P34 · Seguimiento físico y cableado](../../practicas/p34.md) · Papel / cable propio
 
 ## Incidencias simuladas
 
@@ -25,6 +33,10 @@
 - [C37 · VPN conectada sin aplicación](../../casos/c37.md)
 - [C38 · Puestos tras una mudanza](../../casos/c38.md)
 - [C39 · Dos sedes, un enlace roto](../../casos/c39.md)
+- [C51 · Recepción sin acceso tras cambio de mesa](../../casos/c51.md)
+- [C52 · VPN activa, aplicación inaccesible](../../casos/c52.md)
+- [C53 · Varias alarmas de una sede](../../casos/c53.md)
+- [C54 · Puerto enlazado pero transferencia lenta](../../casos/c54.md)
 
 ## Entrevista
 

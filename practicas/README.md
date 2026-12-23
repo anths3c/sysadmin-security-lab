@@ -80,6 +80,10 @@ Las prácticas están propuestas para realizarse por orden dentro de cada itiner
 
 - [P21 · Diseño de dos sedes](p21.md) · Papel
 - [P22 · Seguimiento de un puesto](p22.md) · Papel
+- [P31 · VLAN, troncal y routing](p31.md) · Packet Tracer
+- [P32 · Diagnóstico de VPN](p32.md) · Papel / VM opcional
+- [P33 · Monitorización de disponibilidad](p33.md) · Windows o Ubuntu
+- [P34 · Seguimiento físico y cableado](p34.md) · Papel / cable propio
 
 <a id="p12"></a>
 

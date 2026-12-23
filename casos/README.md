@@ -97,6 +97,10 @@ Cada aviso es ficticio. Leer primero el síntoma, proponer una prueba y desplega
 - [C37 · VPN conectada sin aplicación](c37.md)
 - [C38 · Puestos tras una mudanza](c38.md)
 - [C39 · Dos sedes, un enlace roto](c39.md)
+- [C51 · Recepción sin acceso tras cambio de mesa](c51.md)
+- [C52 · VPN activa, aplicación inaccesible](c52.md)
+- [C53 · Varias alarmas de una sede](c53.md)
+- [C54 · Puerto enlazado pero transferencia lenta](c54.md)
 
 <a id="c12"></a>
 
