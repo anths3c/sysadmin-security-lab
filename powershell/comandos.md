@@ -63,6 +63,15 @@ Test-ADDSForestInstallation -DomainName "ad.terreta.es" -DomainNetbiosName "TERR
 
 `RebootRequired` se refiere a la operación que acaba de ejecutarse. La promoción con `Install-ADDSForest` es un paso independiente. [Cómo interpretar el aviso de delegación](../sistemas/active-directory.md).
 
+## Consultar dominio y bosque
+
+```powershell
+Get-ADDomain | Select-Object DNSRoot, NetBIOSName, DomainMode
+Get-ADForest | Select-Object Name, RootDomain, ForestMode, Domains
+```
+
+`DNSRoot` identifica el dominio por su nombre DNS y `NetBIOSName` muestra el nombre corto. En el bosque, `Name` y `RootDomain` coinciden. `Domains` enumera todos sus dominios. [Interpretación de los niveles funcionales](../sistemas/active-directory.md).
+
 ## Comprobar un servicio
 
 ```powershell

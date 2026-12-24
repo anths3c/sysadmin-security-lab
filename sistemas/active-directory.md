@@ -69,3 +69,25 @@ Una delegación permite que la zona superior indique mediante registros NS qué 
 | Existe una zona superior que debe dirigir consultas a la zona hija | Revisar en el DNS superior los registros NS de delegación y las direcciones asociadas cuando proceda. |
 
 El aviso de delegación y el resultado de la comprobación son datos distintos. Un resultado `Success` permite continuar con la promoción. La resolución de nombres se comprueba después. La relación entre zonas DNS tampoco implica que ambas sean dominios de Active Directory.
+
+## Niveles funcionales de dominio y bosque
+
+El nivel funcional determina qué capacidades de Active Directory se pueden usar y qué versiones de Windows Server pueden actuar como controladores. El alcance es distinto para cada propiedad.
+
+| Propiedad | Alcance | Ejemplo |
+| --- | --- | --- |
+| DomainMode | Controladores y funciones de un dominio | Windows2025Domain |
+| ForestMode | Funciones comunes y nivel mínimo de los dominios del bosque | Windows2025Forest |
+
+Un dominio puede tener un nivel superior al del bosque, pero no inferior. La versión de Windows instalada por sí sola no permite deducir el nivel funcional. Se consulta con PowerShell:
+
+```powershell
+Get-ADDomain | Select-Object DNSRoot, NetBIOSName, DomainMode
+Get-ADForest | Select-Object Name, RootDomain, ForestMode, Domains
+```
+
+**Caso de entrevista.** ¿Se podría añadir un DC02 con Windows Server 2022 a un dominio con nivel funcional 2025? No, ese nivel exige controladores compatibles con 2025. Un equipo con Windows 11 Pro sí puede unirse como cliente. Los requisitos del nivel funcional se aplican a los controladores.
+
+`Domains` enumera dominios, no servidores. Podrían existir dos controladores, DC01 y DC02, y seguir apareciendo un único dominio.
+
+[Tabla de compatibilidad de Microsoft](https://learn.microsoft.com/es-es/windows-server/identity/ad-ds/active-directory-functional-levels)
