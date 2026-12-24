@@ -150,6 +150,18 @@ Get-DnsServerResourceRecord -ZoneName "20.10.10.in-addr.arpa" -RRType PTR |
 
 [Referencia de Microsoft](https://learn.microsoft.com/en-us/powershell/module/dnsserver/get-dnsserverresourcerecord?view=windowsserver2025-ps)
 
+### Crear un PTR para una IPv4 fija
+
+Tras comprobar que falta la entrada y que el nombre corresponde a la IP, se puede crear el registro en el servidor DNS.
+
+```powershell
+Add-DnsServerResourceRecordPtr -ZoneName "20.10.10.in-addr.arpa" -Name "10" -PtrDomainName "dc01.ad.terreta.es." -PassThru
+```
+
+En esta zona /24, `-Name` es el último octeto de 10.10.20.10. El punto final en `-PtrDomainName` indica un nombre DNS absoluto. `-PassThru` muestra el registro creado. Para comprobar la respuesta del servidor se hace una consulta inversa independiente.
+
+[Referencia de Microsoft](https://learn.microsoft.com/en-us/powershell/module/dnsserver/add-dnsserverresourcerecordptr?view=windowsserver2025-ps)
+
 ## Comprobar un servicio
 
 ```powershell
