@@ -1,4 +1,4 @@
-[Redes](README.md) · [DHCP](../07/07.md) · [Práctica P09](../../practicas/p09.md)
+[Índice](README.md) · [Instalación de DC01](02-dc01.md)
 
 # DC01 · De una IP automática a una dirección fija
 
@@ -85,14 +85,3 @@ Get-NetIPAddress -InterfaceIndex 5 -AddressFamily IPv4 |
 | IPv4DefaultGateway vacío | No se configuró salida predeterminada IPv4. |
 
 El perfil seguía apareciendo como «Red no identificada». La IP manual quedó aplicada. La conectividad con otro equipo y la resolución DNS requieren pruebas propias.
-
-## Repaso
-
-Para un puesto de prueba con `10.10.10.30/24`, ¿qué dirección representa la red? ¿Cuál es el broadcast? ¿Sería obligatorio que el router usara la primera IP?
-
-<details>
-<summary>Ver respuesta</summary>
-
-Red 10.10.10.0, broadcast 10.10.10.255 y 254 direcciones utilizables. El router puede usar cualquier IP libre válida de esa subred. En Terreta se reserva 10.10.10.1 por convenio.
-
-</details>
