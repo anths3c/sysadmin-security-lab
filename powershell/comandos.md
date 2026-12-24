@@ -43,6 +43,16 @@ Get-WindowsFeature |
 
 La primera consulta recoge todos los componentes instalados. La segunda limita el resultado a roles. [Cómo interpretar el filtro y la jerarquía](../sistemas/roles.md).
 
+## Instalar un rol con sus herramientas
+
+En Windows Server, desde PowerShell elevado, este ejemplo modifica el equipo local.
+
+```powershell
+Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools
+```
+
+`-Name` identifica el rol y `-IncludeManagementTools` incluye sus herramientas de administración. Para consultar el estado sin repetir la instalación se usa `Get-WindowsFeature -Name AD-Domain-Services`. [Instalación y promoción](../sistemas/active-directory.md).
+
 ## Comprobar un servicio
 
 ```powershell
