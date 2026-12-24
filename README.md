@@ -9,6 +9,8 @@ Apuntes de [Anthony Zamora](https://github.com/anths3c) organizados por concepto
 
 ## Redes
 
+- [DNS en Active Directory](redes/dns.md) · Zonas directas e inversas, integración y registros SRV, A y PTR.
+
 - [DHCP y APIPA](redes/apipa.md) · Por qué aparece una IP 169.254.x.x y qué comprobar en Windows.
 - [IPv4 y cálculo de subredes](redes/subredes.md) · Red, broadcast, primera y última IP, capacidad y ejercicios resueltos.
 

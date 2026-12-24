@@ -101,6 +101,16 @@ Netdom es una utilidad de línea de comandos que se puede ejecutar desde PowerSh
 
 En Terreta, la lista expandida incluyó `InfrastructureMaster`, que Netdom identifica como «Maestro de infraestructura». Las cinco filas apuntaban a `DC01.ad.terreta.es`. Con varios controladores, las funciones podrían estar repartidas.
 
+## Consultar el servicio y las zonas DNS
+
+```powershell
+Get-Service DNS
+Get-DnsServerZone |
+    Select-Object ZoneName, ZoneType, IsDsIntegrated, IsReverseLookupZone
+```
+
+`Get-Service` comprueba el estado del proceso administrado como servicio. `Get-DnsServerZone` enumera las zonas que aloja el servidor. Para comprobar qué responde a una consulta se utiliza `Resolve-DnsName`. [Ejemplos y campos de salida](../redes/dns.md).
+
 ## Comprobar un servicio
 
 ```powershell
