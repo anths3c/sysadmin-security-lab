@@ -15,6 +15,18 @@ AD DS es el servicio de directorio de Windows Server. Almacena objetos como usua
 
 Un bosque puede empezar con un solo árbol y un único dominio. Añadir un segundo controlador al dominio existente permite replicar el directorio sin crear otro dominio. Un departamento como Recepción puede organizarse mediante una unidad organizativa dentro del mismo dominio.
 
+## ¿Por qué coinciden el nombre del bosque y el del dominio raíz?
+
+Al crear un bosque con `Install-ADDSForest`, el parámetro `-DomainName` establece el nombre DNS del primer dominio. Ese dominio se convierte en la raíz y da nombre al bosque automáticamente. `-DomainNetbiosName` establece el nombre corto del dominio.
+
+En Terreta, `ad.terreta.es` es el nombre de ambos. Aunque sea un subdominio DNS de `terreta.es`, no hace falta crear un dominio de Active Directory llamado `terreta.es`. La raíz se determina dentro del bosque.
+
+Si se añadiese el dominio hijo `tienda.ad.terreta.es`, el bosque seguiría llamándose `ad.terreta.es` y contendría dos dominios. Tras crear el bosque, se pueden comparar sus propiedades con esta consulta de solo lectura:
+
+```powershell
+Get-ADForest | Select-Object Name, RootDomain, Domains
+```
+
 ## ¿Se puede usar .es en una red interna?
 
 Sí. El alcance de la red depende de la conectividad y del DNS que consultan los equipos. Elegir un nombre terminado en .es no publica el dominio en Internet ni exige una conexión externa para resolver registros locales.
