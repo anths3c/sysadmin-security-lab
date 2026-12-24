@@ -47,3 +47,16 @@ Resolve-DnsName -Name DC01.ad.terreta.es -Type A -Server 10.10.20.10 -DnsOnly
 **Diagnóstico.** Si el nombre responde con una IPv4 correcta pero no se obtiene el SRV, el cliente puede conocer la IP del servidor y aun así tener problemas para descubrir un controlador. Primero comprobar qué DNS consulta el cliente y después revisar el registro de servicio.
 
 [Referencia de Microsoft sobre registros SRV](https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/verify-srv-dns-records-have-been-created)
+
+## ¿Por qué una consulta SRV devuelve también una IP?
+
+Una respuesta DNS puede incluir varios registros. En Terreta se preguntó una sola vez por LDAP y se recibieron dos secciones.
+
+- **Answer** responde a la pregunta. El SRV indica el servidor de destino en `NameTarget` y el puerto en `Port`.
+- **Additional** aporta datos relacionados. El servidor incluyó la IPv4 del destino en un registro A. Esta sección es opcional, por lo que su ausencia no demuestra que falte el registro A.
+
+El **TTL** indica durante cuántos segundos se puede conservar cada registro en caché. Los 600 segundos del SRV equivalen a 10 minutos y los 3600 del A a una hora. Cada registro puede caducar en caché en un momento distinto.
+
+Con varios destinos SRV se intenta primero la prioridad numérica más baja. Entre destinos de igual prioridad, el peso influye en la selección relativa. Un peso de 100 no equivale por sí solo al 100 % del tráfico.
+
+[Descripción de los registros SRV · RFC 2782](https://www.rfc-editor.org/rfc/rfc2782.html)

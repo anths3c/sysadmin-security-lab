@@ -111,6 +111,19 @@ Get-DnsServerZone |
 
 `Get-Service` comprueba el estado del proceso administrado como servicio. `Get-DnsServerZone` enumera las zonas que aloja el servidor. Para comprobar qué responde a una consulta se utiliza `Resolve-DnsName`. [Ejemplos y campos de salida](../redes/dns.md).
 
+### Mostrar el puerto de un registro SRV
+
+```powershell
+Resolve-DnsName -Name _ldap._tcp.dc._msdcs.ad.terreta.es -Type SRV -Server 10.10.20.10 -DnsOnly |
+    Where-Object Type -eq 'SRV' |
+    Format-List NameTarget, Port, Priority, Weight
+
+Resolve-DnsName -Name dc01.ad.terreta.es -Type A -Server 10.10.20.10 -DnsOnly |
+    Format-List Name, IPAddress, Section
+```
+
+`Where-Object` conserva la respuesta SRV. `Format-List` coloca cada propiedad en una línea para evitar columnas ocultas por el ancho de la consola. Se usa al final de la consulta. La segunda orden pregunta por la IPv4 directamente.
+
 ## Comprobar un servicio
 
 ```powershell
