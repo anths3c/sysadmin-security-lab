@@ -55,7 +55,7 @@ Una respuesta DNS puede incluir varios registros. En Terreta se preguntó una so
 - **Answer** responde a la pregunta. El SRV indica el servidor de destino en `NameTarget` y el puerto en `Port`.
 - **Additional** aporta datos relacionados. El servidor incluyó la IPv4 del destino en un registro A. Esta sección es opcional, por lo que su ausencia no demuestra que falte el registro A.
 
-El **TTL** indica durante cuántos segundos se puede conservar cada registro en caché. Los 600 segundos del SRV equivalen a 10 minutos y los 3600 del A a una hora. Cada registro puede caducar en caché en un momento distinto.
+El **TTL** indica durante cuántos segundos se puede conservar cada registro en caché. Los 600 segundos del SRV equivalen a 10 minutos y los 3600 del A a una hora. En la salida de alta del PTR, `TimeToLive = 01:00:00` expresa esa misma hora en formato horas, minutos y segundos. Cuando caduca la copia en caché, el registro sigue en la zona DNS. Si se corrige el destino de un PTR, un cliente podría seguir viendo la respuesta anterior hasta que expire su copia.
 
 Con varios destinos SRV se intenta primero la prioridad numérica más baja. Entre destinos de igual prioridad, el peso influye en la selección relativa. Un peso de 100 no equivale por sí solo al 100 % del tráfico.
 
