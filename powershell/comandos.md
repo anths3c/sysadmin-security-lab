@@ -179,6 +179,14 @@ dcdiag /test:NetLogons
 
 `dcdiag` es un ejecutable de diagnóstico. El parámetro `/test:NetLogons` selecciona la prueba de acceso. Un resultado correcto desde el controlador con una cuenta administradora deja pendiente verificar el acceso desde un cliente con su propia cuenta.
 
+### ¿Por qué aparece Connectivity si solo pedí NetLogons?
+
+DCDiag ejecuta primero una comprobación obligatoria de conectividad. Antes de probar el acceso a los recursos, necesita localizar el controlador y comunicarse con Active Directory mediante LDAP y RPC.
+
+- Si falla `Connectivity`, revisar primero la resolución DNS del controlador y la comunicación con él.
+- Si pasa `Connectivity` y falla `NetLogons`, comprobar qué recursos publica el servidor y probar la lectura de `\\DC01\SYSVOL` y `\\DC01\NETLOGON` con la cuenta afectada.
+- Si ambas pasan, el resultado se limita al equipo y la cuenta de la prueba. Las líneas que enumeran particiones como `Schema` y `Configuration` son encabezados. Para saber qué prueba se superó, buscar la línea de resultado con su nombre.
+
 ## Comprobar un servicio
 
 ```powershell
