@@ -53,6 +53,16 @@ Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools
 
 `-Name` identifica el rol y `-IncludeManagementTools` incluye sus herramientas de administración. Para consultar el estado sin repetir la instalación se usa `Get-WindowsFeature -Name AD-Domain-Services`. [Instalación y promoción](../sistemas/active-directory.md).
 
+## Validar un bosque antes de crearlo
+
+```powershell
+Test-ADDSForestInstallation -DomainName "ad.terreta.test" -DomainNetbiosName "TERRETA" -InstallDNS
+```
+
+`-DomainName` define el nombre DNS del dominio raíz, `-DomainNetbiosName` su nombre corto y `-InstallDNS` incluye el servicio DNS en la comprobación. La prueba solicita la contraseña DSRM de forma interactiva. No la guarda como contraseña definitiva ni promociona el servidor.
+
+`RebootRequired` se refiere a la operación que acaba de ejecutarse. La promoción con `Install-ADDSForest` es un paso independiente. [Cómo interpretar el aviso de delegación](../sistemas/active-directory.md).
+
 ## Comprobar un servicio
 
 ```powershell

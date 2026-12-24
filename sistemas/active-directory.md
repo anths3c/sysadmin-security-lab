@@ -40,3 +40,14 @@ El comando instala los componentes de AD DS y solicita las herramientas administ
 `Test-ADDSForestInstallation` evalúa los requisitos antes de crear un bosque. Puede solicitar la contraseña del modo de restauración de servicios de directorio (DSRM). Es una credencial de recuperación que debe mantenerse fuera de capturas, scripts y repositorios.
 
 [Referencia de Microsoft sobre la comprobación previa](https://learn.microsoft.com/en-us/powershell/module/addsdeployment/test-addsforestinstallation?view=windowsserver2025-ps)
+
+## ¿Qué es una delegación DNS?
+
+Una delegación permite que la zona superior indique mediante registros NS qué servidores tienen autoridad sobre una zona hija. Por ejemplo, el servidor de `terreta.test` podría dirigir las consultas de `ad.terreta.test` al DNS de DC01.
+
+| Situación | Decisión |
+| --- | --- |
+| Bosque nuevo y aislado, clientes configurados para consultar directamente a DC01 | No se necesita una delegación en la zona superior. |
+| Existe una zona superior que debe dirigir consultas a la zona hija | Revisar en el DNS superior los registros NS de delegación y las direcciones asociadas cuando proceda. |
+
+El aviso de delegación y el resultado de la comprobación son datos distintos. Un resultado `Success` permite continuar con la promoción. La resolución de nombres se comprueba después. La relación entre zonas DNS tampoco implica que ambas sean dominios de Active Directory.
