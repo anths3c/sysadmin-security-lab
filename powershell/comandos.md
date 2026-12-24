@@ -88,6 +88,19 @@ Get-ADDomainController -Identity DC01 | Select-Object -ExpandProperty OperationM
 
 `-ExpandProperty` devuelve directamente los valores de la propiedad. No cambia la configuración ni transfiere roles.
 
+### Contrastar la lista con Netdom
+
+```powershell
+netdom query fsmo
+```
+
+Netdom es una utilidad de línea de comandos que se puede ejecutar desde PowerShell. Las dos consultas responden a preguntas complementarias.
+
+- **¿Qué roles tiene este controlador?** La propiedad `OperationMasterRoles` de `Get-ADDomainController -Identity DC01` enumera las funciones de DC01.
+- **¿Quién tiene cada rol?** `netdom query fsmo` muestra el nombre del servidor titular de cada función del bosque y del dominio consultado.
+
+En Terreta, la lista expandida incluyó `InfrastructureMaster`, que Netdom identifica como «Maestro de infraestructura». Las cinco filas apuntaban a `DC01.ad.terreta.es`. Con varios controladores, las funciones podrían estar repartidas.
+
 ## Comprobar un servicio
 
 ```powershell
