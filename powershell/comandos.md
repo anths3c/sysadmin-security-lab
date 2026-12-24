@@ -187,6 +187,24 @@ DCDiag ejecuta primero una comprobación obligatoria de conectividad. Antes de p
 - Si pasa `Connectivity` y falla `NetLogons`, comprobar qué recursos publica el servidor y probar la lectura de `\\DC01\SYSVOL` y `\\DC01\NETLOGON` con la cuenta afectada.
 - Si ambas pasan, el resultado se limita al equipo y la cuenta de la prueba. Las líneas que enumeran particiones como `Schema` y `Configuration` son encabezados. Para saber qué prueba se superó, buscar la línea de resultado con su nombre.
 
+## Investigar un fallo de DFSREvent
+
+`dcdiag /q` muestra los errores de las pruebas ejecutadas. El modificador `/q` reduce la salida. Si falla `DFSREvent`, DCDiag ha encontrado advertencias o errores en el registro de replicación DFS durante las últimas 24 horas. Una incidencia ya resuelta puede seguir apareciendo dentro de ese intervalo.
+
+```powershell
+Get-WinEvent -FilterHashtable @{
+    LogName = 'DFS Replication'
+    StartTime = (Get-Date).AddHours(-24)
+} | Sort-Object TimeCreated |
+    Format-List TimeCreated, Id, LevelDisplayName, Message
+```
+
+- `LogName` selecciona el registro y `StartTime` establece el comienzo del intervalo.
+- `Sort-Object` ordena los eventos del más antiguo al más reciente. Se conservan los informativos para buscar una posible recuperación del mismo componente.
+- `Format-List` permite leer el mensaje completo. Comparar la hora, el identificador, la carpeta afectada y el texto de los eventos antes de decidir si hay un problema activo.
+
+Si también falla `SystemLog`, separar los mensajes por prueba. Por ejemplo, PowerShell convierte `[int]0x00000709` a 1801. Un mensaje de arranque seguro con ese identificador pertenece al registro del sistema y no identifica el error de DFSR.
+
 ## Comprobar un servicio
 
 ```powershell
