@@ -72,6 +72,22 @@ Get-ADForest | Select-Object Name, RootDomain, ForestMode, Domains
 
 `DNSRoot` identifica el dominio por su nombre DNS y `NetBIOSName` muestra el nombre corto. En el bosque, `Name` y `RootDomain` coinciden. `Domains` enumera todos sus dominios. [Interpretación de los niveles funcionales](../sistemas/active-directory.md).
 
+## Consultar un controlador y expandir una colección
+
+```powershell
+Get-ADDomainController -Identity DC01 |
+    Select-Object Name, HostName, IPv4Address, Domain, Forest,
+        IsGlobalCatalog, IsReadOnly, OperationMasterRoles
+```
+
+`-Identity` identifica el controlador que se quiere consultar. `HostName` es su nombre completo (FQDN). `OperationMasterRoles` contiene una colección de [roles FSMO](../sistemas/active-directory.md). Si PowerShell muestra puntos suspensivos, se pueden obtener los elementos de la colección por separado:
+
+```powershell
+Get-ADDomainController -Identity DC01 | Select-Object -ExpandProperty OperationMasterRoles
+```
+
+`-ExpandProperty` devuelve directamente los valores de la propiedad. No cambia la configuración ni transfiere roles.
+
 ## Comprobar un servicio
 
 ```powershell

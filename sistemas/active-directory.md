@@ -91,3 +91,25 @@ Get-ADForest | Select-Object Name, RootDomain, ForestMode, Domains
 `Domains` enumera dominios, no servidores. Podrían existir dos controladores, DC01 y DC02, y seguir apareciendo un único dominio.
 
 [Tabla de compatibilidad de Microsoft](https://learn.microsoft.com/es-es/windows-server/identity/ad-ds/active-directory-functional-levels)
+
+## Catálogo global y controladores de escritura
+
+Un controlador de dominio guarda una réplica de su dominio. Si `IsReadOnly` vale `False`, puede aceptar cambios de usuarios, grupos y otros objetos según los permisos de la cuenta que los solicita. Un RODC es un controlador de solo lectura.
+
+El **catálogo global** permite buscar objetos de todo el bosque sin saber en qué dominio están. Un controlador que lo aloja conserva, además de su dominio, una réplica parcial de los demás dominios con una selección de atributos de cada objeto. En un bosque con un único dominio no hay otros dominios que replicar. `IsGlobalCatalog = True` identifica esta función.
+
+## Los cinco roles FSMO
+
+La mayoría de los cambios se pueden hacer en cualquier controlador de escritura del dominio. Algunas operaciones necesitan un responsable único para evitar conflictos. Los roles FSMO (*Flexible Single Master Operations*) reparten esas responsabilidades.
+
+| Ámbito | Rol | Responsabilidad |
+| --- | --- | --- |
+| Bosque | SchemaMaster | Autoriza cambios en la definición de clases de objetos y atributos del directorio. |
+| Bosque | DomainNamingMaster | Coordina el alta y la eliminación de dominios del bosque. |
+| Dominio | PDCEmulator | Recibe con prioridad los cambios de contraseña y participa en la sincronización de hora y el bloqueo de cuentas. |
+| Dominio | RIDMaster | Reparte bloques de identificadores relativos entre controladores para que las cuentas nuevas tengan SID distintos. |
+| Dominio | InfrastructureMaster | Mantiene referencias a objetos de otros dominios, por ejemplo un usuario externo al dominio que pertenece a un grupo local de dominio. |
+
+**Ejemplo.** Un bosque con un dominio tiene 2 + 3 = 5 responsabilidades FSMO. Con dos dominios tendría 2 + 3 × 2 = 8. Añadir otro controlador al mismo dominio no cambia esa cifra. El catálogo global puede existir en varios controladores y no es un sexto rol FSMO.
+
+[Microsoft · Roles FSMO](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/fsmo-roles) · [Catálogo global](https://learn.microsoft.com/en-us/windows/win32/ad/binding-to-the-global-catalog)
