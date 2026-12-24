@@ -61,6 +61,12 @@ Con varios destinos SRV se intenta primero la prioridad numérica más baja. Ent
 
 [Descripción de los registros SRV · RFC 2782](https://www.rfc-editor.org/rfc/rfc2782.html)
 
+## ¿Cuándo sirve la resolución inversa?
+
+Si un registro del cortafuegos muestra una conexión a `10.10.20.10`, ¿qué servidor recibió el tráfico? Con el PTR correcto, el DNS devuelve `dc01.ad.terreta.es`. Eso orienta la investigación hacia los eventos de DC01. Si el suceso es antiguo, conviene contrastar la asignación de la IP en ese momento porque el DNS refleja el registro actual.
+
+La zona inversa de `10.10.20.0/24` permite guardar los PTR de toda la subred de servidores. Para localizar un controlador de dominio, el cliente consulta los SRV y después resuelve el nombre del destino. Ese proceso ya funcionaba desde DC01 antes de crear la zona inversa.
+
 ## Cómo se divide una dirección entre la zona inversa y el PTR
 
 Para una red /24, los tres primeros octetos identifican la red. En DNS inverso se escriben en orden inverso seguidos de `in-addr.arpa`. El último octeto identifica el registro dentro de esa zona.
