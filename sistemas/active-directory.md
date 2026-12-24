@@ -37,6 +37,12 @@ Para una empresa que controla `terreta.es`, reservar el subdominio `ad.terreta.e
 
 [Planificación DNS de Microsoft](https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/dns-namespace-design) · [RFC 2606](https://www.rfc-editor.org/rfc/rfc2606.html)
 
+## ¿Por qué aparece TERRETA en mayúsculas?
+
+En el formato `DOMINIO\usuario`, Windows muestra el nombre corto NetBIOS del dominio. En `TERRETA\Administrador`, el prefijo identifica al dominio y la parte derecha a la cuenta. Windows normaliza el nombre corto a mayúsculas. Al escribirlo para iniciar sesión, `terreta\Administrador` identifica la misma cuenta. La contraseña sí distingue mayúsculas y minúsculas.
+
+El nombre DNS del dominio es `ad.terreta.es`. Se puede consultar junto con el nombre corto mediante `Get-ADDomain | Select-Object DNSRoot, NetBIOSName`.
+
 ## Instalar el rol y promocionar el servidor
 
 ```powershell
