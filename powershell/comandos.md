@@ -162,6 +162,23 @@ En esta zona /24, `-Name` es el último octeto de 10.10.20.10. El punto final en
 
 [Referencia de Microsoft](https://learn.microsoft.com/en-us/powershell/module/dnsserver/add-dnsserverresourcerecordptr?view=windowsserver2025-ps)
 
+## Consultar SYSVOL y NETLOGON
+
+```powershell
+Get-SmbShare -Name SYSVOL, NETLOGON |
+    Select-Object Name, Path, Description
+```
+
+`Name` identifica el recurso compartido. `Path` indica la carpeta local que publica el servidor. Por ejemplo, si el nombre es NETLOGON y el servidor es DC01, la ruta de red es `\\DC01\NETLOGON`.
+
+Para comprobar que la cuenta actual puede conectarse a ambos recursos y leerlos, se puede ejecutar [DCDiag](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dcdiag) desde PowerShell con privilegios de administrador.
+
+```powershell
+dcdiag /test:NetLogons
+```
+
+`dcdiag` es un ejecutable de diagnóstico. El parámetro `/test:NetLogons` selecciona la prueba de acceso. Un resultado correcto desde el controlador con una cuenta administradora deja pendiente verificar el acceso desde un cliente con su propia cuenta.
+
 ## Comprobar un servicio
 
 ```powershell

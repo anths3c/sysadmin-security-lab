@@ -113,3 +113,14 @@ La mayoría de los cambios se pueden hacer en cualquier controlador de escritura
 **Ejemplo.** Un bosque con un dominio tiene 2 + 3 = 5 responsabilidades FSMO. Con dos dominios tendría 2 + 3 × 2 = 8. Añadir otro controlador al mismo dominio no cambia esa cifra. El catálogo global puede existir en varios controladores y no es un sexto rol FSMO.
 
 [Microsoft · Roles FSMO](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/fsmo-roles) · [Catálogo global](https://learn.microsoft.com/en-us/windows/win32/ad/binding-to-the-global-catalog)
+
+## SYSVOL y NETLOGON
+
+**SYSVOL** comparte los archivos de las directivas de grupo y los scripts del dominio. **NETLOGON** ofrece una ruta más corta hasta la carpeta de scripts. En DC01 estas dos rutas de red llevan al mismo directorio.
+
+- `\\DC01\NETLOGON`
+- `\\DC01\SYSVOL\ad.terreta.es\SCRIPTS`
+
+Si un script de inicio de sesión falla, conviene separar dos preguntas. ¿El servidor publica el recurso? ¿La cuenta que lo necesita puede leerlo? Una carpeta vacía puede ser normal si todavía no se han añadido scripts.
+
+[Comandos de comprobación](../powershell/comandos.md#consultar-sysvol-y-netlogon)
