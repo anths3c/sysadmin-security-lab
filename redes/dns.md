@@ -60,3 +60,17 @@ El **TTL** indica durante cuántos segundos se puede conservar cada registro en 
 Con varios destinos SRV se intenta primero la prioridad numérica más baja. Entre destinos de igual prioridad, el peso influye en la selección relativa. Un peso de 100 no equivale por sí solo al 100 % del tráfico.
 
 [Descripción de los registros SRV · RFC 2782](https://www.rfc-editor.org/rfc/rfc2782.html)
+
+## Cómo se divide una dirección entre la zona inversa y el PTR
+
+Para una red /24, los tres primeros octetos identifican la red. En DNS inverso se escriben en orden inverso seguidos de `in-addr.arpa`. El último octeto identifica el registro dentro de esa zona.
+
+| Dato | Ejemplo |
+| --- | --- |
+| Red | 10.10.20.0/24 |
+| Zona inversa | 20.10.10.in-addr.arpa |
+| Nombre relativo del PTR para 10.10.20.10 | 10 |
+| Nombre completo consultado | 10.20.10.10.in-addr.arpa |
+| Destino previsto del PTR | dc01.ad.terreta.es. |
+
+La zona es el espacio donde se guardan las entradas. Crear la zona después de tener el registro A no garantiza que aparezca el PTR de ese equipo. Hay que comprobarlo antes de añadirlo.

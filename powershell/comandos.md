@@ -124,6 +124,21 @@ Resolve-DnsName -Name dc01.ad.terreta.es -Type A -Server 10.10.20.10 -DnsOnly |
 
 `Where-Object` conserva la respuesta SRV. `Format-List` coloca cada propiedad en una línea para evitar columnas ocultas por el ancho de la consola. Se usa al final de la consulta. La segunda orden pregunta por la IPv4 directamente.
 
+### Crear una zona inversa IPv4
+
+Ejemplo de administración que modifica el DNS local. Comprobar antes que la zona no existe.
+
+```powershell
+Add-DnsServerPrimaryZone -NetworkId "10.10.20.0/24" -ReplicationScope Domain -DynamicUpdate Secure -PassThru
+```
+
+- `-NetworkId` recibe la red en su orden habitual. Windows calcula el nombre de la zona inversa.
+- `-ReplicationScope Domain` integra la zona en AD para replicarla entre los servidores DNS del dominio que participan en ese ámbito.
+- `-DynamicUpdate Secure` permite solo actualizaciones dinámicas seguras.
+- `-PassThru` devuelve el objeto creado en la consola.
+
+[Zona inversa y PTR](../redes/dns.md) · [Referencia de Microsoft](https://learn.microsoft.com/en-us/powershell/module/dnsserver/add-dnsserverprimaryzone?view=windowsserver2025-ps)
+
 ## Comprobar un servicio
 
 ```powershell
