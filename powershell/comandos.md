@@ -56,7 +56,7 @@ Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools
 ## Validar un bosque antes de crearlo
 
 ```powershell
-Test-ADDSForestInstallation -DomainName "ad.terreta.test" -DomainNetbiosName "TERRETA" -InstallDNS
+Test-ADDSForestInstallation -DomainName "ad.terreta.es" -DomainNetbiosName "TERRETA" -InstallDNS
 ```
 
 `-DomainName` define el nombre DNS del dominio raíz, `-DomainNetbiosName` su nombre corto y `-InstallDNS` incluye el servicio DNS en la comprobación. La prueba solicita la contraseña DSRM de forma interactiva. No la guarda como contraseña definitiva ni promociona el servidor.

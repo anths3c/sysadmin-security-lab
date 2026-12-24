@@ -9,8 +9,8 @@ AD DS es el servicio de directorio de Windows Server. Almacena objetos como usua
 | Concepto | Qué representa | Ejemplo previsto |
 | --- | --- | --- |
 | Controlador de dominio | Servidor que mantiene una copia del directorio y atiende autenticaciones | DC01 |
-| Dominio | Conjunto de objetos administrados bajo un nombre DNS y una base de datos de dominio común | ad.terreta.test |
-| Árbol | Uno o más dominios con una jerarquía DNS continua | ad.terreta.test y un hipotético hijo tienda.ad.terreta.test |
+| Dominio | Conjunto de objetos administrados bajo un nombre DNS y una base de datos de dominio común | ad.terreta.es |
+| Árbol | Uno o más dominios con una jerarquía DNS continua | ad.terreta.es y un hipotético hijo tienda.ad.terreta.es |
 | Bosque | Uno o más árboles que comparten esquema y configuración. Es el límite de seguridad de AD DS | El primer dominio da nombre al bosque de Terreta |
 
 Un bosque puede empezar con un solo árbol y un único dominio. Añadir un segundo controlador al dominio existente permite replicar el directorio sin crear otro dominio. Un departamento como Recepción puede organizarse mediante una unidad organizativa dentro del mismo dominio.
@@ -21,7 +21,7 @@ Sí. El alcance de la red depende de la conectividad y del DNS que consultan los
 
 En una red aislada, DC01 podría alojar la zona `ad.terreta.es`. Si más adelante se habilita acceso a Internet y otra organización usa ese mismo nombre, los clientes que consulten a DC01 recibirán la respuesta de la zona interna. Si falta allí un registro público como `portal.ad.terreta.es`, el servidor autoritativo puede responder que no existe en vez de buscarlo fuera. La zona `ad.terreta.es` no abarca `www.terreta.es`.
 
-Para una empresa que controla `terreta.es`, reservar el subdominio `ad.terreta.es` permite coordinar los nombres internos y públicos. En el laboratorio se ha elegido `ad.terreta.test` porque .test está reservado para pruebas y no se depende del control de un dominio público.
+Para una empresa que controla `terreta.es`, reservar el subdominio `ad.terreta.es` permite coordinar los nombres internos y públicos. En Terreta se ha elegido `ad.terreta.es` solo en la red aislada. El sufijo `.test` sigue siendo una alternativa reservada para pruebas. Antes de interconectar redes se debe revisar el riesgo de colisión con nombres públicos.
 
 [Planificación DNS de Microsoft](https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/dns-namespace-design) · [RFC 2606](https://www.rfc-editor.org/rfc/rfc2606.html)
 
@@ -43,7 +43,7 @@ El comando instala los componentes de AD DS y solicita las herramientas administ
 
 ## ¿Qué es una delegación DNS?
 
-Una delegación permite que la zona superior indique mediante registros NS qué servidores tienen autoridad sobre una zona hija. Por ejemplo, el servidor de `terreta.test` podría dirigir las consultas de `ad.terreta.test` al DNS de DC01.
+Una delegación permite que la zona superior indique mediante registros NS qué servidores tienen autoridad sobre una zona hija. Por ejemplo, el servidor de `terreta.es` podría dirigir las consultas de `ad.terreta.es` al DNS de DC01.
 
 | Situación | Decisión |
 | --- | --- |
