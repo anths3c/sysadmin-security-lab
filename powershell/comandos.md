@@ -139,6 +139,17 @@ Add-DnsServerPrimaryZone -NetworkId "10.10.20.0/24" -ReplicationScope Domain -Dy
 
 [Zona inversa y PTR](../redes/dns.md) · [Referencia de Microsoft](https://learn.microsoft.com/en-us/powershell/module/dnsserver/add-dnsserverprimaryzone?view=windowsserver2025-ps)
 
+### Consultar los registros PTR en el servidor local
+
+```powershell
+Get-DnsServerResourceRecord -ZoneName "20.10.10.in-addr.arpa" -RRType PTR |
+    Select-Object HostName, @{Name="Destino";Expression={$_.RecordData.PtrDomainName}}
+```
+
+`-RRType PTR` filtra por tipo de registro. La columna calculada extrae el nombre de destino de cada objeto. En esta zona /24, la fila con `HostName` igual a `10` corresponde a 10.10.20.10. Una consulta sin filas y sin errores indica que no se han encontrado PTR en la zona. Un error de consulta requiere diagnóstico aparte.
+
+[Referencia de Microsoft](https://learn.microsoft.com/en-us/powershell/module/dnsserver/get-dnsserverresourcerecord?view=windowsserver2025-ps)
+
 ## Comprobar un servicio
 
 ```powershell
