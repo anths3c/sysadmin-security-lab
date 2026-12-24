@@ -6,6 +6,8 @@ Aplicación práctica: [fase Redes y conectividad de Terreta](https://github.com
 
 Un compañero asegura que la red funciona porque ve el icono de conexión. ¿Qué pruebas propondrías?
 
+[Caso de Terreta · APIPA, IP fija y cálculo de la red de DC01](../03/dc01-apipa.md)
+
 ## Lecciones
 
 - [03.01 · Capas de comunicación](01.md)

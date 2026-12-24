@@ -6,6 +6,8 @@ Aplicación práctica: [fase Active Directory, DNS y DHCP de Terreta](https://gi
 
 ¿Por qué un puesto puede navegar por Internet y no encontrar su dominio?
 
+[Caso de Terreta · APIPA, IP fija y cálculo de la red de DC01](../03/dc01-apipa.md)
+
 ## Lecciones
 
 - [07.01 · Consultas DNS](01.md)

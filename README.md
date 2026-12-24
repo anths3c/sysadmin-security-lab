@@ -1,6 +1,12 @@
 # Administración de sistemas desde cero
 
-Apuntes de [Anthony Zamora · anths3c](https://github.com/anths3c) sobre sistemas y soporte con prácticas de seguridad. Terreta es un supermercado ficticio valenciano, sin relación con marcas reales. El [repositorio Terreta](https://github.com/anths3c/terreta) documenta la infraestructura. Las prácticas se realizarán allí; las incidencias y ejercicios de papel son escenarios ficticios, sin datos de clientes.
+Apuntes de [Anthony Zamora · anths3c](https://github.com/anths3c) sobre sistemas y soporte con prácticas de seguridad. Terreta es un supermercado ficticio valenciano, sin relación con marcas reales. El [repositorio Terreta](https://github.com/anths3c/terreta) documenta la infraestructura. Los casos de laboratorio enlazan con las pruebas realizadas. Los ejercicios de papel son ficticios.
+
+## Conceptos aplicados en Terreta
+
+- [DC01 · De APIPA a una IP fija](temas/03/dc01-apipa.md) — DHCP, diagnóstico, elección de 10.10.20.10, máscara, red, broadcast y hosts.
+
+## Curso por bloques
 
 **[Empezar aquí · 01.01 · Anatomía de un puesto](temas/01/01.md)**
 
