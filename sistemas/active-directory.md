@@ -15,6 +15,16 @@ AD DS es el servicio de directorio de Windows Server. Almacena objetos como usua
 
 Un bosque puede empezar con un solo árbol y un único dominio. Añadir un segundo controlador al dominio existente permite replicar el directorio sin crear otro dominio. Un departamento como Recepción puede organizarse mediante una unidad organizativa dentro del mismo dominio.
 
+## ¿Se puede usar .es en una red interna?
+
+Sí. El alcance de la red depende de la conectividad y del DNS que consultan los equipos. Elegir un nombre terminado en .es no publica el dominio en Internet ni exige una conexión externa para resolver registros locales.
+
+En una red aislada, DC01 podría alojar la zona `ad.terreta.es`. Si más adelante se habilita acceso a Internet y otra organización usa ese mismo nombre, los clientes que consulten a DC01 recibirán la respuesta de la zona interna. Si falta allí un registro público como `portal.ad.terreta.es`, el servidor autoritativo puede responder que no existe en vez de buscarlo fuera. La zona `ad.terreta.es` no abarca `www.terreta.es`.
+
+Para una empresa que controla `terreta.es`, reservar el subdominio `ad.terreta.es` permite coordinar los nombres internos y públicos. En el laboratorio se ha elegido `ad.terreta.test` porque .test está reservado para pruebas y no se depende del control de un dominio público.
+
+[Planificación DNS de Microsoft](https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/dns-namespace-design) · [RFC 2606](https://www.rfc-editor.org/rfc/rfc2606.html)
+
 ## Instalar el rol y promocionar el servidor
 
 ```powershell
