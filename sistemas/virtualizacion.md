@@ -1,0 +1,27 @@
+[Índice](../README.md) · [Consultar el hardware en PowerShell](../powershell/comandos.md)
+
+# Hardware y virtualización
+
+## Anfitrión, hipervisor e invitado
+
+El anfitrión es el equipo físico con su sistema operativo. El hipervisor gestiona los recursos de las máquinas virtuales. El invitado es el sistema que se ejecuta en cada VM. Por ejemplo, VirtualBox permite ejecutar Windows Server 2025 sobre un anfitrión Windows 11.
+
+El nombre y el perfil de la VM sirven para administrarla en VirtualBox. Dentro del invitado, `hostname` muestra el nombre real de Windows y `winver` permite comprobar la edición instalada.
+
+## Núcleos, hilos y SVM
+
+Un núcleo físico ejecuta instrucciones. Con SMT, dos hilos de hardware pueden compartir los recursos de un núcleo. Un Ryzen 9 3900 con 12 núcleos presenta 24 procesadores lógicos a Windows. Las vCPU son los procesadores virtuales que el hipervisor presenta al invitado.
+
+SVM es la opción de firmware que habilita la virtualización AMD-V en el equipo de prueba. Para diagnosticarla se contrasta `VirtualizationFirmwareEnabled` con `HypervisorPresent` y `systeminfo`. Conviene distinguir la capacidad de la CPU, su habilitación en el firmware y la presencia de un hipervisor activo.
+
+## Discos, volúmenes e instantáneas
+
+- **USB** describe la conexión del disco externo.
+- **MBR y GPT** describen cómo se organizan las particiones en un disco.
+- **NTFS** es un sistema de archivos. Una letra como E: permite acceder a un volumen.
+- **VDI** es un formato de disco virtual. Con asignación dinámica, el archivo crece con las escrituras hasta el límite configurado para el disco virtual.
+- **Instantánea** guarda un punto al que se puede regresar antes de un cambio. Si la VM y sus instantáneas están en un mismo SSD, un fallo de ese disco puede hacer perder ambas. Una copia independiente protege frente a ese riesgo.
+
+## Integración con el anfitrión
+
+Guest Additions aporta controladores y servicios al invitado. El portapapeles compartido requiere además habilitar la dirección de intercambio en VirtualBox. El anfitrión intercepta Ctrl + Alt + Supr. Para enviarlo a la VM se utiliza el menú de teclado o la tecla anfitrión + Supr.

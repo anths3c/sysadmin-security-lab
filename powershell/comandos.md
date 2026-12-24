@@ -1,0 +1,74 @@
+[Índice](../README.md) · [Sintaxis de PowerShell](consultas.md)
+
+# PowerShell · Comandos por tarea
+
+## Identificar el equipo y Windows
+
+```powershell
+Get-CimInstance Win32_OperatingSystem |
+    Select-Object Caption, Version, BuildNumber, OSArchitecture, LastBootUpTime
+
+Get-ComputerInfo |
+    Select-Object CsName, CsDomain, CsDomainRole
+```
+
+`Caption` identifica la edición instalada. `BuildNumber` es la compilación. `LastBootUpTime` indica el último arranque registrado. `CsName` es el nombre interno del equipo, `CsDomain` indica el dominio o grupo de trabajo y `CsDomainRole` describe su función. Un servidor llamado DC01 puede seguir siendo `StandaloneServer`.
+
+## Procesador, memoria y almacenamiento
+
+```powershell
+Get-CimInstance Win32_Processor |
+    Select-Object Name, NumberOfCores, NumberOfLogicalProcessors, VirtualizationFirmwareEnabled
+
+Get-CimInstance Win32_ComputerSystem |
+    Select-Object HypervisorPresent, @{Name='RAM_GiB'; Expression={[math]::Round($_.TotalPhysicalMemory / 1GB, 2)}}
+
+Get-Disk | Select-Object Number, BusType, PartitionStyle, OperationalStatus
+Get-PhysicalDisk | Select-Object FriendlyName, MediaType, BusType, HealthStatus
+Get-Volume | Where-Object DriveLetter |
+    Select-Object DriveLetter, FileSystem, @{Name='Libre_GiB'; Expression={[math]::Round($_.SizeRemaining / 1GB, 2)}}
+```
+
+`[math]::Round(valor, 2)` redondea a dos decimales. Para saber dónde cabe una VM interesa el espacio libre del volumen, que puede ser muy inferior a la capacidad del disco. [Conceptos de hardware](../sistemas/virtualizacion.md).
+
+## Comprobar un servicio
+
+```powershell
+Get-Service -Name VBoxService | Select-Object Name, Status, StartType
+```
+
+`Status` dice si funciona ahora. `StartType` indica cómo puede iniciarse. Un servicio configurado como automático puede estar detenido. El estado `Running` tampoco acredita por sí solo que el portapapeles compartido funcione.
+
+## Diagnosticar la red
+
+```powershell
+Get-NetAdapter | Select-Object Name, InterfaceIndex, Status, LinkSpeed
+Get-NetIPConfiguration
+Get-NetIPAddress -AddressFamily IPv4 |
+    Select-Object InterfaceAlias, IPAddress, PrefixLength, PrefixOrigin, AddressState
+```
+
+| Pregunta | Dato que interesa |
+| --- | --- |
+| ¿Hay enlace? | `Status = Up` indica enlace activo. |
+| ¿Qué adaptador estoy revisando? | Comparar el nombre y el índice de la interfaz. |
+| ¿Qué IP y máscara tengo? | `IPAddress` y `PrefixLength`. Por ejemplo, 10.10.20.10 y 24. |
+| ¿De dónde viene la configuración? | `PrefixOrigin = Manual` indica un prefijo configurado manualmente. |
+| ¿Puede usarse la dirección? | `Preferred` indica que está disponible para su uso. |
+| ¿Qué salida y DNS están configurados? | `IPv4DefaultGateway` y `DNSServer` en la interfaz correcta. |
+
+[Interpretar una 169.254.x.x](../redes/apipa.md) · [Calcular la subred](../redes/subredes.md)
+
+## Comandos que modifican el equipo
+
+Ejemplos independientes usados en la consola local del laboratorio con permisos de administrador. El primero reinicia Windows. El segundo cambia la configuración de red y puede interrumpir una sesión remota. Comprobar antes la interfaz y que la IP esté libre.
+
+```powershell
+Rename-Computer -NewName 'DC01' -Restart
+```
+
+```powershell
+New-NetIPAddress -InterfaceIndex 5 -IPAddress 10.10.20.10 -PrefixLength 24
+```
+
+El segundo comando crea una IP manual y desactiva DHCP para IPv4 en esa interfaz si estaba habilitado. Se omitió la puerta de enlace porque aún no había router. Para consultar una IP ya configurada se usa `Get-NetIPAddress`.
