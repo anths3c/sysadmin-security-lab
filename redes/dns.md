@@ -77,7 +77,7 @@ Para una red /24, los tres primeros octetos identifican la red. En DNS inverso s
 | Zona inversa | 20.10.10.in-addr.arpa |
 | Nombre relativo del PTR para 10.10.20.10 | 10 |
 | Nombre completo consultado | 10.20.10.10.in-addr.arpa |
-| Destino previsto del PTR | dc01.ad.terreta.es. |
+| Destino del PTR | dc01.ad.terreta.es. |
 
 La zona es el espacio donde se guardan las entradas. Crear la zona después de tener el registro A no garantiza que aparezca el PTR de ese equipo. Hay que comprobarlo antes de añadirlo.
 
@@ -87,3 +87,16 @@ El nombre completo de la consulta inversa de 10.10.20.10 es `10.20.10.10.in-addr
 
 - [Consultar los PTR almacenados](../powershell/comandos.md#consultar-los-registros-ptr-en-el-servidor-local) permite comprobar qué entradas tiene el servidor.
 - Preguntar al DNS con `Resolve-DnsName -Name 10.10.20.10 -Type PTR -Server 10.10.20.10 -DnsOnly` permite comprobar qué respuesta recibe quien consulta. La primera IP es la que se quiere identificar y la segunda es el servidor DNS. Aquí coinciden porque DC01 cumple ambas funciones.
+
+### Cómo leer la respuesta de Resolve-DnsName
+
+En una consulta PTR de IPv4, `Name` muestra la dirección escrita en orden inverso dentro de `in-addr.arpa`. El nombre del equipo se lee en **NameHost**.
+
+| Campo | Ejemplo | Interpretación |
+|---|---|---|
+| Name | 10.20.10.10.in-addr.arpa | Consulta de la IP 10.10.20.10 |
+| Section | Answer | El registro forma parte de la respuesta directa a la pregunta |
+| NameHost | dc01.ad.terreta.es | Nombre publicado para esa dirección |
+| TTL | 3600 | Una hora de caché |
+
+Para comprobar la coherencia, se consulta el registro A del nombre devuelto y se comprueba que entre las direcciones figure la IP inicial. Si se indicó `-Server`, la prueba verifica ese DNS concreto. Otro equipo podría tener configurado un DNS diferente.
