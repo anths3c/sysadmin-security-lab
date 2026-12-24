@@ -31,6 +31,18 @@ Get-Volume | Where-Object DriveLetter |
 
 `[math]::Round(valor, 2)` redondea a dos decimales. Para saber dónde cabe una VM interesa el espacio libre del volumen, que puede ser muy inferior a la capacidad del disco. [Conceptos de hardware](../sistemas/virtualizacion.md).
 
+## Consultar roles y características en Windows Server
+
+```powershell
+Get-WindowsFeature | Where-Object Installed
+
+Get-WindowsFeature |
+    Where-Object { $_.Installed -and $_.FeatureType -eq 'Role' } |
+    Select-Object DisplayName, Name, InstallState
+```
+
+La primera consulta recoge todos los componentes instalados. La segunda limita el resultado a roles. [Cómo interpretar el filtro y la jerarquía](../sistemas/roles.md).
+
 ## Comprobar un servicio
 
 ```powershell

@@ -14,4 +14,6 @@ Apuntes de [Anthony Zamora](https://github.com/anths3c) organizados por concepto
 
 ## Sistemas
 
+- [Roles y características de Windows Server](sistemas/roles.md) · Cómo leer el inventario y establecer una línea base.
+
 - [Hardware y virtualización](sistemas/virtualizacion.md) · CPU, SVM, almacenamiento, máquinas virtuales e instantáneas.
