@@ -124,3 +124,21 @@ La mayoría de los cambios se pueden hacer en cualquier controlador de escritura
 Si un script de inicio de sesión falla, conviene separar dos preguntas. ¿El servidor publica el recurso? ¿La cuenta que lo necesita puede leerlo? Una carpeta vacía puede ser normal si todavía no se han añadido scripts.
 
 [Comandos de comprobación](../powershell/comandos.md#consultar-sysvol-y-netlogon)
+
+## Diagnóstico gráfico de DFSR
+
+DFSR mantiene sincronizados los archivos de SYSVOL entre controladores. Con un solo controlador se puede comprobar la inicialización local y la comunicación del servicio con Active Directory.
+
+1. Abrir **Administrador del servidor → Herramientas → Visor de eventos**.
+2. En **Registros de aplicaciones y servicios**, seleccionar **DFS Replication**.
+3. Pulsar **Filtrar registro actual…**. Para este caso, usar `1202,1206,6016,4602,6018` en los identificadores. Mantener todos los niveles y un intervalo que incluya el inicio del incidente.
+4. Ordenar por fecha y hora y leer la pestaña **General**. Quitar el filtro al terminar para revisar si hay otros eventos relevantes.
+
+| Pregunta | Fallo | Evidencia posterior |
+| --- | --- | --- |
+| ¿Pudo DFSR contactar con AD? | 1202 | 1206 indica contacto correcto. |
+| ¿Pudo actualizar la configuración en AD? | 6016 | 6018 indica actualización correcta. |
+
+El evento 4602 confirma la inicialización de SYSVOL en el miembro principal. Por sí solo no demuestra que se haya completado la actualización que falló en el 6016. Filtrar solo errores ocultaría los tres eventos informativos que permiten reconstruir la recuperación.
+
+[Consulta equivalente por tiempo en PowerShell](../powershell/comandos.md#investigar-un-fallo-de-dfsrevent)

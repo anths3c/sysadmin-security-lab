@@ -205,6 +205,8 @@ Get-WinEvent -FilterHashtable @{
 
 Si también falla `SystemLog`, separar los mensajes por prueba. Por ejemplo, PowerShell convierte `[int]0x00000709` a 1801. Un mensaje de arranque seguro con ese identificador pertenece al registro del sistema y no identifica el error de DFSR.
 
+[Cómo revisar los eventos de DFSR en el Visor de eventos](../sistemas/active-directory.md#diagnóstico-gráfico-de-dfsr)
+
 ## Comprobar un servicio
 
 ```powershell
