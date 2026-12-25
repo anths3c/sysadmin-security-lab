@@ -35,3 +35,12 @@ El firmware inicia el equipo antes de que cargue Windows. En VirtualBox, el invi
 3. Para revisar una actualización de certificados, consultar **Visor de eventos → Registros de Windows → Sistema**. Contrastar el origen TPM-WMI, la hora y el mensaje.
 
 Que la función esté activada no garantiza que los certificados estén al día. El [evento 1801](https://support.microsoft.com/es-es/servicing/os/windows/2022/06/secure-boot-db-and-dbx-variable-update-events) informa de una actualización pendiente en el momento del registro. Un aviso en el invitado no justifica modificar el firmware del anfitrión.
+
+### Cómo interpretar «No compatible»
+
+**Desactivado** indica que la función está disponible y apagada. **No compatible** significa que Windows no la reconoce como disponible en el entorno de arranque actual. Para distinguir las causas, leer la fila **Modo de BIOS** en la misma ventana.
+
+- **Heredado** indica que Windows arrancó mediante BIOS clásica. Secure Boot requiere UEFI.
+- **UEFI** indica que Windows arrancó con ese firmware. Si sigue figurando «No compatible», revisar qué funciones ofrece la configuración de la máquina virtual.
+
+[VirtualBox permite configurar UEFI y Secure Boot por separado](https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/working-with-vms.html). La lectura del invitado por sí sola no determina el estado del anfitrión ni el resultado de una actualización de certificados.
