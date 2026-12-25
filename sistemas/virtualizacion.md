@@ -44,3 +44,11 @@ Que la función esté activada no garantiza que los certificados estén al día.
 - **UEFI** indica que Windows arrancó con ese firmware. Si sigue figurando «No compatible», revisar qué funciones ofrece la configuración de la máquina virtual.
 
 [VirtualBox permite configurar UEFI y Secure Boot por separado](https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/working-with-vms.html). La lectura del invitado por sí sola no determina el estado del anfitrión ni el resultado de una actualización de certificados.
+
+### ¿Basta con activar UEFI en una máquina ya instalada?
+
+Windows prepara el arranque según el modo usado durante la instalación. Cambiar solo el firmware virtual puede dejar al sistema sin un cargador compatible. Antes de plantear una migración hay que comprobar el esquema de particiones del disco del invitado y preparar una vía de recuperación. El esquema del disco físico donde se guarda la máquina virtual es independiente.
+
+Si Información del sistema muestra **Heredado** y **No compatible**, se puede explicar por qué falta Secure Boot en esa sesión. La lectura no demuestra que se hayan aplicado los certificados mencionados en un evento 1801.
+
+[Microsoft Learn · Modos de arranque de Windows](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/boot-to-uefi-mode-or-legacy-bios-mode)
