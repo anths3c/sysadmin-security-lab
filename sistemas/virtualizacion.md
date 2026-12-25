@@ -86,3 +86,11 @@ Para proteger un controlador de dominio antes de cambiar el arranque, conviene c
 En **Administrador del servidor → Administrar → Agregar roles y características**, avanzar hasta **Características** y seleccionar **Copias de seguridad de Windows Server**. Instalar la herramienta y ejecutar una copia son dos pasos distintos.
 
 [Guía de Microsoft para la copia completa de un controlador de dominio](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-backing-up-a-full-server)
+
+### Dónde guardar una copia de una máquina virtual
+
+Un segundo disco virtual permite separar el destino de la copia del disco de sistema. Si ambos archivos VDI están en el mismo SSD físico y falla ese SSD, se pierden los dos. Para cubrir ese riesgo, guardar el VDI de copias en otra unidad física y comprobar el espacio libre del anfitrión.
+
+En VirtualBox, con la máquina apagada, abrir **Configuración → Almacenamiento** y seleccionar el controlador al que se añadirá el nuevo disco. Conservar conectado el disco de arranque. Antes de inicializar un disco en el invitado, comprobar su capacidad y distinguirlo de los volúmenes existentes.
+
+[Guía de almacenamiento de VirtualBox](https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/working-with-vms.html)
