@@ -134,7 +134,9 @@ DFSR mantiene sincronizados los archivos de SYSVOL entre controladores. Con un s
 1. Abrir **Administrador del servidor → Herramientas → Visor de eventos**.
 2. En **Registros de aplicaciones y servicios**, seleccionar **DFS Replication**.
 3. Pulsar **Filtrar registro actual…**. Para este caso, usar `1202,1206,6016,4602,6018` en los identificadores. Mantener todos los niveles y un intervalo que incluya el inicio del incidente.
-4. Ordenar por fecha y hora y leer la pestaña **General**. Quitar el filtro al terminar para revisar si hay otros eventos relevantes.
+4. Ordenar por fecha y hora y leer la pestaña **General**. Pulsar **Borrar filtro** para volver a ver el registro completo.
+
+**Cómo leer el recuento.** El identificador describe un tipo de evento del proveedor. Cada aparición tiene su propia fecha y hora. Por ejemplo, al buscar cinco identificadores de DFSR pueden aparecer seis filas si el 1206 se registró en dos arranques distintos. El total del encabezado incluye también las filas ocultas por el filtro.
 
 | Pregunta | Fallo | Evidencia posterior |
 | --- | --- | --- |
