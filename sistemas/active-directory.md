@@ -127,6 +127,8 @@ Si un script de inicio de sesión falla, conviene separar dos preguntas. ¿El se
 
 ## Diagnóstico gráfico de DFSR
 
+**¿Hace falta intervenir?** El Visor de eventos y `Get-WinEvent` consultan el mismo historial. Si los eventos más recientes aparecen arriba, buscar por encima del aviso un evento que confirme el éxito de la misma operación. Que el último icono sea azul solo indica que ese evento es informativo. Por ejemplo, el 1210 indica que DFSR escucha solicitudes RPC. Para saber si consiguió actualizar su configuración en AD tras el 6016, interesa el 6018. Si el aviso se repite después, hay que revisar la nueva secuencia.
+
 DFSR mantiene sincronizados los archivos de SYSVOL entre controladores. Con un solo controlador se puede comprobar la inicialización local y la comunicación del servicio con Active Directory.
 
 1. Abrir **Administrador del servidor → Herramientas → Visor de eventos**.
