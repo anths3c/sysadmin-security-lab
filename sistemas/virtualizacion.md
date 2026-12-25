@@ -76,3 +76,13 @@ reagentc /info
 Por ejemplo, si el primer comando indica disco 0 y partición 3, buscar `harddisk0\partition3` en la ubicación de Windows RE. Si está habilitado y coincide, E: aloja el entorno activo. Si la ubicación aparece vacía, hace falta investigar antes de modificar la partición. Las letras de unidad son independientes en el anfitrión y en cada invitado.
 
 [Get-Partition](https://learn.microsoft.com/en-us/powershell/module/storage/get-partition?view=windowsserver2025-ps) · [REAgentC](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/reagentc-command-line-options?view=windows-11)
+
+### Entorno de recuperación y copia del servidor
+
+Windows RE contiene herramientas para reparar o restaurar Windows. El estado `Enabled` confirma que el entorno está habilitado. Si se pierde el disco virtual, también se pierde la partición de recuperación que contiene.
+
+Para proteger un controlador de dominio antes de cambiar el arranque, conviene crear una copia completa del servidor en almacenamiento independiente y verificar que se puede recuperar. Una instantánea anterior a la promoción no contiene los datos del dominio creado después.
+
+En **Administrador del servidor → Administrar → Agregar roles y características**, avanzar hasta **Características** y seleccionar **Copias de seguridad de Windows Server**. Instalar la herramienta y ejecutar una copia son dos pasos distintos.
+
+[Guía de Microsoft para la copia completa de un controlador de dominio](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-backing-up-a-full-server)
