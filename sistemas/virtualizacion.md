@@ -25,3 +25,13 @@ SVM es la opción de firmware que habilita la virtualización AMD-V en el equipo
 ## Integración con el anfitrión
 
 Guest Additions aporta controladores y servicios al invitado. El portapapeles compartido requiere además habilitar la dirección de intercambio en VirtualBox. El anfitrión intercepta Ctrl + Alt + Supr. Para enviarlo a la VM se utiliza el menú de teclado o la tecla anfitrión + Supr.
+
+## Arranque seguro en una máquina virtual
+
+El firmware inicia el equipo antes de que cargue Windows. En VirtualBox, el invitado ve un firmware virtual. Arranque seguro (Secure Boot) comprueba las firmas de los componentes de arranque para decidir si puede ejecutarlos.
+
+1. Dentro de la máquina virtual, abrir **Inicio → Información del sistema**.
+2. En **Resumen del sistema**, consultar **Modo de BIOS** y **Estado de arranque seguro**. El primer campo indica cómo arrancó Windows. El segundo indica si está activa la comprobación de firmas.
+3. Para revisar una actualización de certificados, consultar **Visor de eventos → Registros de Windows → Sistema**. Contrastar el origen TPM-WMI, la hora y el mensaje.
+
+Que la función esté activada no garantiza que los certificados estén al día. El [evento 1801](https://support.microsoft.com/es-es/servicing/os/windows/2022/06/secure-boot-db-and-dbx-variable-update-events) informa de una actualización pendiente en el momento del registro. Un aviso en el invitado no justifica modificar el firmware del anfitrión.
