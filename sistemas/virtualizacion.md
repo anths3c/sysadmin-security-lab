@@ -63,3 +63,16 @@ Dentro de la máquina virtual, abrir **Administración de discos** desde el men�
 Esta inspección es de solo lectura. Evitar la conversión directa de Administración de discos en un sistema instalado, ya que requiere retirar los volúmenes. Antes de modificar un controlador de dominio, preparar una copia de seguridad recuperable y un plan de restauración. Verificar el arranque UEFI antes de evaluar Secure Boot por separado.
 
 [Microsoft Learn · Estilos de partición y Administración de discos](https://learn.microsoft.com/en-us/windows-server/storage/disk-management/change-disk-partition-scheme)
+
+### Identificar la partición de recuperación
+
+Una partición pequeña al final del disco puede contener Windows RE, el entorno de recuperación de Windows. El tamaño y la letra por sí solos no confirman su función. En PowerShell como administrador dentro del invitado:
+
+```powershell
+Get-Partition -DriveLetter E | Select-Object DiskNumber, PartitionNumber
+reagentc /info
+```
+
+Por ejemplo, si el primer comando indica disco 0 y partición 3, buscar `harddisk0\partition3` en la ubicación de Windows RE. Si está habilitado y coincide, E: aloja el entorno activo. Si la ubicación aparece vacía, hace falta investigar antes de modificar la partición. Las letras de unidad son independientes en el anfitrión y en cada invitado.
+
+[Get-Partition](https://learn.microsoft.com/en-us/powershell/module/storage/get-partition?view=windowsserver2025-ps) · [REAgentC](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/reagentc-command-line-options?view=windows-11)
