@@ -52,3 +52,14 @@ Windows prepara el arranque según el modo usado durante la instalación. Cambia
 Si Información del sistema muestra **Heredado** y **No compatible**, se puede explicar por qué falta Secure Boot en esa sesión. La lectura no demuestra que se hayan aplicado los certificados mencionados en un evento 1801.
 
 [Microsoft Learn · Modos de arranque de Windows](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/boot-to-uefi-mode-or-legacy-bios-mode)
+
+### Comprobar el disco antes de migrar a UEFI
+
+Dentro de la máquina virtual, abrir **Administración de discos** desde el menú contextual de Inicio. En el panel inferior, localizar el disco que contiene Windows (C:). Pulsar con el botón derecho en la etiqueta de la izquierda, por ejemplo **Disco 0**, y abrir **Propiedades → Volúmenes → Estilo de partición**.
+
+- **MBR**. Para el arranque UEFI de Windows hay que preparar la migración del disco de sistema a GPT y los archivos de arranque EFI.
+- **GPT**. Comprobar también la partición de sistema EFI y el cargador de Windows. El estilo por sí solo no garantiza el arranque.
+
+Esta inspección es de solo lectura. Evitar la conversión directa de Administración de discos en un sistema instalado, ya que requiere retirar los volúmenes. Antes de modificar un controlador de dominio, preparar una copia de seguridad recuperable y un plan de restauración. Verificar el arranque UEFI antes de evaluar Secure Boot por separado.
+
+[Microsoft Learn · Estilos de partición y Administración de discos](https://learn.microsoft.com/en-us/windows-server/storage/disk-management/change-disk-partition-scheme)
