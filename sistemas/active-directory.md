@@ -146,3 +146,12 @@ DFSR mantiene sincronizados los archivos de SYSVOL entre controladores. Con un s
 El evento 4602 confirma la inicialización de SYSVOL en el miembro principal. Por sí solo no demuestra que se haya completado la actualización que falló en el 6016. Filtrar solo errores ocultaría los tres eventos informativos que permiten reconstruir la recuperación.
 
 [Consulta equivalente por tiempo en PowerShell](../powershell/comandos.md#investigar-un-fallo-de-dfsrevent)
+
+### Cómo elegir los identificadores del filtro
+
+Primero se identifica el registro que señala el diagnóstico. Después se eligen los eventos según la pregunta que se quiere responder.
+
+- **DFSREvent** señala un registro y un intervalo. Tras leer los mensajes de Replicación DFS, se eligieron `1202,1206,6016,4602,6018` para relacionar los fallos con el contacto recuperado, la inicialización de SYSVOL y la actualización posterior. La lista depende del caso.
+- **SystemLog** mostró un identificador concreto en hexadecimal. En PowerShell, `[int]0x00000709` devuelve `1801`. También se puede usar la Calculadora de Windows en modo Programador, seleccionar HEX, introducir 709 y leer DEC. En Sistema, comprobar que el origen sea TPM-WMI y que la hora coincida con la del diagnóstico.
+
+El identificador describe un tipo de evento dentro de un proveedor. Para reconocer una aparición concreta se contrastan también la hora, el equipo y el mensaje. Un filtro por un único identificador puede ocultar eventos posteriores de recuperación.
