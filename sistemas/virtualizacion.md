@@ -128,3 +128,9 @@ En Administración de discos, la barra negra indica espacio sin asignar. El espa
 4. Revisar el resumen antes de finalizar. Comprobar la letra, el sistema de archivos y el estado del volumen en Administración de discos.
 
 La letra sirve para acceder al volumen y la etiqueta ayuda a reconocerlo. Crear el volumen prepara el destino. Windows Server Backup debe ejecutar y verificar la copia por separado.
+
+### ¿Qué relación hay entre MBR, UEFI y el evento 1801?
+
+MBR y GPT describen cómo se organizan las particiones de cada disco. BIOS heredada y UEFI describen cómo arranca la máquina. Secure Boot es una función de UEFI. El evento 1801 informa de una actualización de certificados pendiente de aplicar al firmware. Por sí solo no demuestra un fallo en la tabla MBR ni garantiza que convertirla elimine el aviso.
+
+En DC01, el disco 0 contiene Windows y el disco 1 aloja el destino F:. Preparar F: permite guardar una copia antes de intervenir en el arranque. Un volumen vacío en estado correcto solo confirma que el destino está preparado. Hay que ejecutar la copia y comprobar su recuperación antes de modificar el disco de sistema.
