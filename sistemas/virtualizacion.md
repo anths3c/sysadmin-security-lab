@@ -103,3 +103,9 @@ El **puerto SATA 2** identifica una conexión virtual. Windows asigna sus propio
 - **100 GB**. Capacidad prevista del nuevo disco de copias. Un VDI dinámico recién creado puede ocupar solo 2 MB en el anfitrión.
 
 La unidad E: del anfitrión es el SSD externo. La E: del invitado es un volumen dentro del disco virtual de sistema. Si el disco nuevo figura sin conexión o sin inicializar, confirmar primero que es el de 100 GB antes de modificarlo.
+
+### Si el disco virtual no aparece
+
+El panel superior de Administración de discos enumera volúmenes. El inferior muestra los discos, incluidos los que todavía no tienen volumen ni letra. Un disco detectado como «Sin inicializar» ya tiene su propia fila.
+
+Si falta la fila, elegir **Acción → Volver a examinar discos**. Si sigue sin aparecer, comprobar en VirtualBox que el VDI figura en el controlador de la máquina correcta después de guardar los cambios. Crear el archivo VDI y conectarlo a la máquina son operaciones distintas.
