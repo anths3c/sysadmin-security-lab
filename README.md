@@ -9,6 +9,8 @@ Apuntes de [Anthony Zamora](https://github.com/anths3c) organizados por concepto
 
 ## Redes
 
+- [Filtrado con nftables](redes/nftables.md) · Recorrido de paquetes, estados y comprobación de reglas.
+
 - [DNS en Active Directory](redes/dns.md) · Zonas directas e inversas, integración y registros SRV, A y PTR.
 
 - [DHCP y APIPA](redes/apipa.md) · Por qué aparece una IP 169.254.x.x y qué comprobar en Windows.
