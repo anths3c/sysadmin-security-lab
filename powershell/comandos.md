@@ -273,3 +273,15 @@ Get-ADGroupMember -Identity DL_Contratos_Lectura -Recursive
 ```
 
 La primera muestra miembros directos, como GG_Recepcion. La segunda recorre el anidamiento hasta los miembros finales. Para comprobar acceso efectivo también hay que revisar los permisos del recurso y probar la sesión de usuario.
+
+### Interpretar los resultados de grupos
+
+| Propiedad o consulta | Pregunta que responde |
+| --- | --- |
+| `GroupScope` | ¿Cuál es el ámbito real del grupo? Los prefijos GG y DL son una convención. |
+| `GroupCategory` | ¿Es un grupo de seguridad apto para asignar permisos? |
+| `ObjectClass` | ¿La fila corresponde a un grupo o a un usuario? |
+| `Get-ADGroupMember` | ¿Qué objetos se añadieron directamente al grupo? |
+| `Get-ADGroupMember -Recursive` | ¿Qué miembros finales se alcanzan a través del anidamiento? |
+
+Si el resultado directo es `GG_Recepcion` y el recursivo muestra a Jesús, la cadena de pertenencia está comprobada. Para completar AGDLP hay que conceder el permiso al grupo de dominio local en la carpeta y probar la lectura y la escritura con las cuentas del piloto. Un usuario que no figure en esa cadena aún podría tener acceso por otra entrada de la lista de permisos.
