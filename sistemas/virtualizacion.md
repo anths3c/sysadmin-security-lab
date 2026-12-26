@@ -168,3 +168,22 @@ En el laboratorio, `mbr2gpt.exe /convert /disk:0 /allowFullOS` modificó el disc
 | ¿Sigue configurado el entorno de recuperación? | `reagentc /info` permite revisar su estado y ubicación tras el cambio de particiones. |
 
 Pasar de «No compatible» a «Desactivada» indica que Windows reconoce la función, pero sigue apagada. La actualización de certificados se comprueba por separado. Los eventos antiguos permanecen en el historial incluso cuando la incidencia se resuelve.
+
+### Secure Boot y la actualización de certificados
+
+UEFI inicia el equipo. Secure Boot comprueba que las firmas del software de arranque sean de confianza y que los componentes no estén revocados. Así puede bloquear un cargador manipulado antes de que arranque Windows.
+
+| Pregunta | Comprobación |
+| --- | --- |
+| ¿Está activa la verificación de firmas? | `Confirm-SecureBootUEFI` devuelve `True`. |
+| ¿Se completó la actualización de 2023? | `UEFICA2023Status` muestra `Updated`. |
+| ¿El evento pertenece al arranque actual? | Comparar su hora con `LastBootUpTime`. |
+
+```powershell
+Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\SecureBoot\Servicing' |
+    Select-Object UEFICA2023Status, UEFICA2023Error
+```
+
+Un equipo puede tener Secure Boot activo y seguir en `InProgress`. En el caso de DC01, `'0x{0:X8}' -f 2147942750` devuelve `0x8007015E`. El código de Windows 350 indica reinicio pendiente. Después de reiniciar se comprueba de nuevo el estado. La columna de error vacía por sí sola no acredita el éxito. El indicador decisivo es `Updated`.
+
+[Microsoft · Estados de actualización de Secure Boot](https://support.microsoft.com/en-us/servicing/os/secure-boot/2025/09/registry-key-updates-for-secure-boot-windows-devices-with-it-managed-updates)
