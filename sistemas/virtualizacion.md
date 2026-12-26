@@ -109,3 +109,11 @@ La unidad E: del anfitrión es el SSD externo. La E: del invitado es un volumen 
 El panel superior de Administración de discos enumera volúmenes. El inferior muestra los discos, incluidos los que todavía no tienen volumen ni letra. Un disco detectado como «Sin inicializar» ya tiene su propia fila.
 
 Si falta la fila, elegir **Acción → Volver a examinar discos**. Si sigue sin aparecer, comprobar en VirtualBox que el VDI figura en el controlador de la máquina correcta después de guardar los cambios. Crear el archivo VDI y conectarlo a la máquina son operaciones distintas.
+
+### ¿Puedo usar GPT para datos si Windows arranca en modo heredado?
+
+Sí. Cada disco tiene su propia tabla de particiones. Windows puede arrancar desde el disco 0 con MBR y usar el disco 1 con GPT para guardar copias. GPT conserva una segunda copia de la tabla de particiones. Esa redundancia protege la estructura del disco, pero no duplica los archivos.
+
+En **Inicializar disco**, comprobar el número y la capacidad del disco nuevo antes de elegir GPT. Inicializar crea la tabla de particiones. Es normal que el espacio siga como **No asignado** hasta crear un volumen. Formatear ese volumen con NTFS es otra operación.
+
+[Microsoft · Compatibilidad de MBR y GPT](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/windows-and-gpt-faq) · [Inicializar discos nuevos](https://learn.microsoft.com/es-es/windows-server/storage/disk-management/initialize-new-disks)
