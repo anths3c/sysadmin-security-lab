@@ -155,3 +155,16 @@ Si el asistente incluye el volumen de destino entre los orígenes, excluirlo del
 Una restauración de un archivo en otra carpeta prueba que ese archivo se puede recuperar. Para demostrar la recuperación del servidor completo hace falta una prueba de restauración y arranque en un entorno aislado.
 
 La validación deja el disco en MBR. La [documentación de MBR2GPT](https://learn.microsoft.com/en-us/windows/deployment/mbr-to-gpt) enumera Windows 10 y 11. Que el ejecutable esté presente en Server 2025 y acepte la distribución de particiones no acredita soporte oficial para ese servidor.
+
+### Verificar la migración de BIOS heredada a UEFI
+
+En el laboratorio, `mbr2gpt.exe /convert /disk:0 /allowFullOS` modificó el disco de sistema de DC01 después de validar la distribución. El número de disco corresponde a esta máquina. Tras la conversión se apagó el invitado y se cambió el firmware a UEFI antes de volver a arrancarlo.
+
+| Pregunta | Dónde comprobarla |
+| --- | --- |
+| ¿Terminó la conversión? | La salida de MBR2GPT indica `Conversion completed successfully`. |
+| ¿Con qué firmware arrancó Windows? | En `msinfo32`, **Modo de BIOS** debe mostrar **UEFI**. |
+| ¿Está activa la comprobación de firmas? | **Estado de arranque seguro** debe mostrar **Activado** o **Activada**. |
+| ¿Sigue configurado el entorno de recuperación? | `reagentc /info` permite revisar su estado y ubicación tras el cambio de particiones. |
+
+Pasar de «No compatible» a «Desactivada» indica que Windows reconoce la función, pero sigue apagada. La actualización de certificados se comprueba por separado. Los eventos antiguos permanecen en el historial incluso cuando la incidencia se resuelve.
