@@ -94,3 +94,12 @@ Un segundo disco virtual permite separar el destino de la copia del disco de sis
 En VirtualBox, con la máquina apagada, abrir **Configuración → Almacenamiento** y seleccionar el controlador al que se añadirá el nuevo disco. Conservar conectado el disco de arranque. Antes de inicializar un disco en el invitado, comprobar su capacidad y distinguirlo de los volúmenes existentes.
 
 [Guía de almacenamiento de VirtualBox](https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/working-with-vms.html)
+
+### Cómo reconocer el nuevo disco dentro de Windows
+
+El **puerto SATA 2** identifica una conexión virtual. Windows asigna sus propios números de disco. Para identificar el destino, comparar la capacidad virtual con el tamaño que muestra Administración de discos y revisar las particiones existentes.
+
+- **80 GB**. El disco de sistema contiene C: y la partición de recuperación E:.
+- **100 GB**. Capacidad prevista del nuevo disco de copias. Un VDI dinámico recién creado puede ocupar solo 2 MB en el anfitrión.
+
+La unidad E: del anfitrión es el SSD externo. La E: del invitado es un volumen dentro del disco virtual de sistema. Si el disco nuevo figura sin conexión o sin inicializar, confirmar primero que es el de 100 GB antes de modificarlo.
