@@ -155,3 +155,32 @@ Primero se identifica el registro que señala el diagnóstico. Después se elige
 - **SystemLog** mostró un identificador concreto en hexadecimal. En PowerShell, `[int]0x00000709` devuelve `1801`. También se puede usar la Calculadora de Windows en modo Programador, seleccionar HEX, introducir 709 y leer DEC. En Sistema, comprobar que el origen sea TPM-WMI y que la hora coincida con la del diagnóstico.
 
 El identificador describe un tipo de evento dentro de un proveedor. Para reconocer una aparición concreta se contrastan también la hora, el equipo y el mensaje. Un filtro por un único identificador puede ocultar eventos posteriores de recuperación.
+
+## OU, cuentas y grupos de seguridad
+
+Una unidad organizativa (OU) sitúa un objeto en el directorio y permite delegar su administración o vincular una GPO. Un grupo de seguridad reúne identidades para asignar permisos. Mover una cuenta de OU no cambia por sí solo sus grupos.
+
+| Atributo | Ejemplo | Uso |
+| --- | --- | --- |
+| sAMAccountName | jesus.verdejo | Nombre corto en `TERRETA\jesus.verdejo` |
+| UserPrincipalName | jesus.verdejo@ad.terreta.es | Inicio con sufijo de dominio |
+| DistinguishedName | CN=Jesús Verdejo Rubio,OU=Recepcion,DC=ad,DC=terreta,DC=es | Nombre y ubicación en el directorio |
+| SID | Identificador de seguridad | Mantiene la identidad de la cuenta al cambiar su nombre de inicio de sesión |
+
+En **Propiedades → Cuenta** se editan por separado el UPN y el nombre anterior a Windows 2000. Si un filtro exacto no devuelve filas, comparar los dos atributos antes de recrear la cuenta.
+
+### Ámbito y tipo
+
+- **Global**. Agrupa cuentas y grupos globales del mismo dominio por función o departamento.
+- **Dominio local**. Permite asignar permisos sobre recursos de su dominio a miembros de distintos grupos admitidos.
+- **Universal**. Permite reunir cuentas y grupos globales o universales de distintos dominios del bosque.
+
+El tipo **Seguridad** permite asignar permisos. Los grupos de distribución se usan para correo y no sirven para conceder permisos en una ACL.
+
+### AGDLP en un dominio
+
+En el diseño de Terreta, la cuenta (A) pertenece al grupo global (G) de Recepción. Este se añade como miembro de un grupo local de dominio (DL) al que se conceden permisos (P) de lectura. El nombre del grupo por sí solo no da acceso a archivos.
+
+Para anidar desde la consola, abrir el **grupo que recibe** al otro y elegir **Miembros → Agregar**. En este ejemplo, abrir DL_Contratos_Lectura y agregar GG_Recepcion. La pestaña **Miembro de** muestra la relación en sentido inverso.
+
+[Comprobar cuentas y grupos en PowerShell](../powershell/comandos.md#consultar-cuentas-y-grupos)

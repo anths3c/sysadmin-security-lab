@@ -248,3 +248,28 @@ New-NetIPAddress -InterfaceIndex 5 -IPAddress 10.10.20.10 -PrefixLength 24
 ```
 
 El segundo comando crea una IP manual y desactiva DHCP para IPv4 en esa interfaz si estaba habilitado. Se omitió la puerta de enlace porque aún no había router. Para consultar una IP ya configurada se usa `Get-NetIPAddress`.
+
+## Consultar cuentas y grupos
+
+```powershell
+Get-ADUser -Identity jesus.verdejo -Properties pwdLastSet, PasswordNeverExpires |
+    Select-Object SamAccountName, UserPrincipalName, DistinguishedName, Enabled,
+        PasswordNeverExpires, @{Name='CambioPendiente';Expression={$_.pwdLastSet -eq 0}}
+```
+
+En una cuenta habilitada sin excepción de caducidad, `pwdLastSet = 0` indica cambio obligatorio al iniciar sesión. `PasswordNeverExpires = False` deja la caducidad sujeta a la política aplicable.
+
+```powershell
+Get-ADGroup -Filter 'Name -like "GG_*" -or Name -eq "DL_Contratos_Lectura"' |
+    Select-Object Name, GroupScope, GroupCategory
+Get-ADGroupMember -Identity GG_Recepcion
+```
+
+Una vez creado y anidado el grupo de lectura, comparar estas consultas:
+
+```powershell
+Get-ADGroupMember -Identity DL_Contratos_Lectura
+Get-ADGroupMember -Identity DL_Contratos_Lectura -Recursive
+```
+
+La primera muestra miembros directos, como GG_Recepcion. La segunda recorre el anidamiento hasta los miembros finales. Para comprobar acceso efectivo también hay que revisar los permisos del recurso y probar la sesión de usuario.
