@@ -134,3 +134,11 @@ La letra sirve para acceder al volumen y la etiqueta ayuda a reconocerlo. Crear 
 MBR y GPT describen cómo se organizan las particiones de cada disco. BIOS heredada y UEFI describen cómo arranca la máquina. Secure Boot es una función de UEFI. El evento 1801 informa de una actualización de certificados pendiente de aplicar al firmware. Por sí solo no demuestra un fallo en la tabla MBR ni garantiza que convertirla elimine el aviso.
 
 En DC01, el disco 0 contiene Windows y el disco 1 aloja el destino F:. Preparar F: permite guardar una copia antes de intervenir en el arranque. Un volumen vacío en estado correcto solo confirma que el destino está preparado. Hay que ejecutar la copia y comprobar su recuperación antes de modificar el disco de sistema.
+
+### ¿Por qué una copia puede mostrar 0 KB al empezar?
+
+El [Servicio de instantáneas de volumen (VSS)](https://learn.microsoft.com/es-es/windows-server/storage/file-server/volume-shadow-copy-service) coordina con las aplicaciones una vista coherente de los datos en un momento determinado. Mientras Windows Server Backup prepara esa vista, el contador de datos enviados al destino puede seguir en cero.
+
+La instantánea de VSS se crea dentro de Windows para facilitar la copia. Una instantánea de VirtualBox guarda el estado de la máquina virtual desde el hipervisor. Para comprobar el resultado de la copia, revisar el estado final, los elementos incluidos y la disponibilidad de la versión para recuperación.
+
+Si el asistente incluye el volumen de destino entre los orígenes, excluirlo del conjunto que se va a copiar. Por ejemplo, F: recibe los datos de DC01 y queda fuera de los volúmenes respaldados.
