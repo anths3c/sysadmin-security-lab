@@ -117,3 +117,14 @@ Sí. Cada disco tiene su propia tabla de particiones. Windows puede arrancar des
 En **Inicializar disco**, comprobar el número y la capacidad del disco nuevo antes de elegir GPT. Inicializar crea la tabla de particiones. Es normal que el espacio siga como **No asignado** hasta crear un volumen. Formatear ese volumen con NTFS es otra operación.
 
 [Microsoft · Compatibilidad de MBR y GPT](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/windows-and-gpt-faq) · [Inicializar discos nuevos](https://learn.microsoft.com/es-es/windows-server/storage/disk-management/initialize-new-disks)
+
+### Crear un volumen simple para copias
+
+En Administración de discos, la barra negra indica espacio sin asignar. El espacio libre de un volumen existente, en cambio, ya pertenece a un sistema de archivos. Para usar todo el disco de datos nuevo como un único volumen:
+
+1. Verificar el número de disco y la capacidad. Hacer clic derecho en el espacio **No asignado** y elegir **Nuevo volumen simple**.
+2. Mantener el tamaño máximo y elegir una letra disponible, por ejemplo `F:`.
+3. Elegir NTFS, tamaño de unidad de asignación predeterminado y una etiqueta reconocible como `BACKUP-DC01`. Para un VDI nuevo y vacío se puede usar formato rápido.
+4. Revisar el resumen antes de finalizar. Comprobar la letra, el sistema de archivos y el estado del volumen en Administración de discos.
+
+La letra sirve para acceder al volumen y la etiqueta ayuda a reconocerlo. Crear el volumen prepara el destino. Windows Server Backup debe ejecutar y verificar la copia por separado.
