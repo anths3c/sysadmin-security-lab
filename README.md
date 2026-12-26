@@ -14,6 +14,8 @@ Apuntes de [Anthony Zamora](https://github.com/anths3c) organizados por concepto
 - [DHCP y APIPA](redes/apipa.md) · Por qué aparece una IP 169.254.x.x y qué comprobar en Windows.
 - [IPv4 y cálculo de subredes](redes/subredes.md) · Red, broadcast, primera y última IP, capacidad y ejercicios resueltos.
 
+- [Rutas conectadas en Linux](redes/rutas-linux.md) · Cómo distinguir una ruta local del reenvío entre redes.
+
 ## Sistemas
 
 - [Active Directory](sistemas/active-directory.md) · Rol AD DS, controlador, dominio, árbol y bosque.
@@ -21,3 +23,5 @@ Apuntes de [Anthony Zamora](https://github.com/anths3c) organizados por concepto
 - [Roles y características de Windows Server](sistemas/roles.md) · Cómo leer el inventario y establecer una línea base.
 
 - [Hardware y virtualización](sistemas/virtualizacion.md) · CPU, SVM, almacenamiento, máquinas virtuales e instantáneas.
+
+- [Almacenamiento LVM](sistemas/lvm.md) · Capacidad del disco, reserva y espacio útil.
