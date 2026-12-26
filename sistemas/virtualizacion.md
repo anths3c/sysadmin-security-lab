@@ -142,3 +142,16 @@ El [Servicio de instantáneas de volumen (VSS)](https://learn.microsoft.com/es-e
 La instantánea de VSS se crea dentro de Windows para facilitar la copia. Una instantánea de VirtualBox guarda el estado de la máquina virtual desde el hipervisor. Para comprobar el resultado de la copia, revisar el estado final, los elementos incluidos y la disponibilidad de la versión para recuperación.
 
 Si el asistente incluye el volumen de destino entre los orígenes, excluirlo del conjunto que se va a copiar. Por ejemplo, F: recibe los datos de DC01 y queda fuera de los volúmenes respaldados.
+
+### Cómo interpretar las comprobaciones previas al cambio de arranque
+
+| Consulta | Qué permite comprobar |
+| --- | --- |
+| `wbadmin get versions -backupTarget:F:` | Versiones disponibles y tipos de recuperación. Copiar el identificador tal como aparece, aunque difiera de la hora local. |
+| `wbadmin get items -version:12/26/2026-15:00 -backupTarget:F:` | Volúmenes y aplicaciones catalogados para esa versión concreta. |
+| `Get-Command mbr2gpt.exe` | Disponibilidad y ubicación de la herramienta en el invitado. |
+| `mbr2gpt.exe /validate /disk:0 /allowFullOS` | Compatibilidad del diseño del disco 0 con las comprobaciones de la herramienta desde Windows en ejecución. |
+
+Una restauración de un archivo en otra carpeta prueba que ese archivo se puede recuperar. Para demostrar la recuperación del servidor completo hace falta una prueba de restauración y arranque en un entorno aislado.
+
+La validación deja el disco en MBR. La [documentación de MBR2GPT](https://learn.microsoft.com/en-us/windows/deployment/mbr-to-gpt) enumera Windows 10 y 11. Que el ejecutable esté presente en Server 2025 y acepte la distribución de particiones no acredita soporte oficial para ese servidor.
