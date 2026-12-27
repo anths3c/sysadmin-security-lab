@@ -2,12 +2,20 @@
 
 Apuntes de [Anthony Zamora](https://github.com/anths3c) organizados por conceptos. Las configuraciones y capturas del laboratorio están en [Terreta](https://github.com/anths3c/terreta).
 
+## Práctica guiada
+
+[P14 · Llevar DHCP a otra subred](practicas/p14.md) · Diagnóstico desde un puesto Windows, el router Linux y el servidor DHCP.
+
 ## PowerShell
+
+- [Credenciales y comprobaciones de dominio](powershell/dominio.md) · Distinguir la sesión local, la cuenta usada por un comando y la pertenencia al dominio.
 
 - [Cómo leer un comando y construir una consulta](powershell/consultas.md) · Cmdlets, parámetros, objetos, filtros y columnas calculadas.
 - [Comandos de consulta y administración](powershell/comandos.md) · Equipo, memoria, servicios, discos y red.
 
 ## Redes
+
+- [Ámbitos, reservas y retransmisión DHCP](redes/dhcp-relay.md) · Seguir la petición desde el cliente hasta el servidor.
 
 - [Filtrado con nftables](redes/nftables.md) · Recorrido de paquetes, estados y comprobación de reglas.
 
@@ -19,6 +27,9 @@ Apuntes de [Anthony Zamora](https://github.com/anths3c) organizados por concepto
 - [Rutas conectadas en Linux](redes/rutas-linux.md) · Cómo distinguir una ruta local del reenvío entre redes.
 
 ## Sistemas
+
+- [Delegación en Active Directory](sistemas/delegacion.md) · UO, grupos, cuota de equipos y pruebas de permisos.
+- [Diagnóstico de servicios con systemd](sistemas/systemd.md) · Interpretar 203/EXEC y comprobar el servicio desde el cliente.
 
 - [Active Directory](sistemas/active-directory.md) · Rol AD DS, controlador, dominio, árbol y bosque.
 
