@@ -2,6 +2,10 @@
 
 Apuntes de [Anthony Zamora](https://github.com/anths3c) organizados por conceptos. Las configuraciones y capturas del laboratorio están en [Terreta](https://github.com/anths3c/terreta).
 
+## Ruta de estudio de Terreta
+
+[Estudiar la teoría aplicada a Terreta](terreta/README.md) · Nueve temas de arquitectura, redes, AD, permisos, GPO, administración y detección; casos de entrevista y autoevaluación con soluciones. Lectura sin conexión.
+
 ## Práctica guiada
 
 [P14 · Llevar DHCP a otra subred](practicas/p14.md) · Diagnóstico desde un puesto Windows, el router Linux y el servidor DHCP.
